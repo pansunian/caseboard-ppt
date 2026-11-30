@@ -6,6 +6,10 @@
 
 这是独立的 Agent Skill：不依赖其他 Skill，不要求某个品牌的生图 API。制作与查看图片、执行代码和渲染文件仍需宿主环境提供。当前版本 **0.4.0**，采用 MIT 开源许可。
 
+**[下载安装包 caseboard-ppt.zip](https://github.com/pansunian/caseboard-ppt/releases/latest/download/caseboard-ppt.zip)** · [版本说明](https://github.com/pansunian/caseboard-ppt/releases) · [MIT License](LICENSE)
+
+Claude / WorkBuddy 上传技能时使用上面的安装包。GitHub 的 **Code → Download ZIP** 下载的是整个源码仓库，不能直接当作技能包上传。
+
 ## 设计思路
 
 ```text
