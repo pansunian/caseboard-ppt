@@ -1,0 +1,11 @@
+.build/
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+dist/
+local-references/
+.env
+.env.*
+!.env.example

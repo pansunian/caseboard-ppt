@@ -1,0 +1,4 @@
+interface:
+  display_name: "Caseboard PPT"
+  short_description: "先用真实素材设计整页案例海报，再忠实重构成可编辑分图层 PPT"
+  default_prompt: "使用 $caseboard-ppt，将提供的真实图片、主题文字与数据先设计成完整海报图片，确认后按同版式拆层制作可编辑 PPT。"

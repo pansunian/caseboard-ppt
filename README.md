@@ -1,0 +1,134 @@
+# caseboard-ppt
+
+**先设计一张完整的案例海报，再忠实重构成可编辑、可替换素材的 PowerPoint。**
+
+面向品牌案例、活动复盘、创意 Caseboard 和单页案例整合。输入真实照片、Logo、主题文字、简介与核实的数据；输出按幻灯片比例设计的图片预览，以及批准后制作的分层 PPTX。
+
+这是独立的 Agent Skill：不依赖其他 Skill，不要求某个品牌的生图 API。制作与查看图片、执行代码和渲染文件仍需宿主环境提供。当前版本 **0.4.0**，采用 MIT 开源许可。
+
+## 设计思路
+
+```text
+原始素材与事实 → 整页海报图片 → 确认蓝本 → 独立图层重构 → 保存后 PPT 对照验收
+```
+
+先站在平面海报角度设计。不会直接将整页截图当作最终 PPT，也不会为了让代码容易实现而换成普通模板。
+
+- 正文、数据和图注使用 PPT 原生文本。
+- 每张照片、Logo、图标分别作为可替换对象。
+- 特殊主题字保留透明 PNG；适合矢量化时可用 SVG 路径并修改填色。
+- PNG/SVG 不冒称可逐字编辑。导入 SVG 也不自动等于原生 PPT 路径。
+- 只允许生成设计字、装饰和背景；真实项目证据必须来自原始素材。
+
+## 没有参考图也能工作吗？
+
+可以。包内包含独立的构图决策规则和原创结构示意，支持摄影、主题字、装置动作、编辑式证据、路径、中心概念等机制。它们指导主次与阅读关系，不规定每页套同一坐标模板。
+
+![构图机制节选；非真实案例与固定模板](skills/caseboard-ppt/assets/mechanism-library/selected-preview.svg)
+
+内置两层参考：[14 类主体卡](skills/caseboard-ppt/references/layout-library.md)识别人物、产品、载具、舞台、人群、路线等素材；[32 种构图机制](skills/caseboard-ppt/references/mechanism-library.md)比较摄影、字图、物件、动作、空间、编辑、数据与概念的画面关系。每张独立卡片均为 16:9，附适用条件、主题行为、证据组织与失败边界。14 类不是全部版式，32 种机制也不等于 32 个固定模板。
+
+先比较符合真实素材条件的方向，再检查与近期页面的主视觉重心、标题行为、证据组织、数据位置和留白是否重复。不会随机轮换卡片，也不会把 14×32 宣称为 448 种成品版式。占位图的统一配色用于阅读结构，不是成稿必须使用的风格。
+
+素材同时按“画面主体＋叙事作用＋可信范围”分类，而非看到明星就套人物模板。[证据规范](skills/caseboard-ppt/references/evidence-design.md)要求每个核心数据有来源和范围，并区分数值凭据、执行佐证与氛围图片。例如人群照片展示规模感，不能自动证明精确到场人数。
+
+用户提供参考图时会优先结合具体素材借鉴，并记录借鉴机制。没有历史商业参考图也不阻断流程；但这些方法不能保证自动复刻某个未提供的审美标准。想贴近某种风格时，提供 1–3 张有针对性的参考会更准确。
+
+字体默认优先思源黑体；客户要求宋体风格时优先思源宋体，客户品牌规范优先。主题艺术字保留独立设计空间，安装与渲染时需核实实际可用字体。详见 [字体选择](skills/caseboard-ppt/references/art-direction.md#字体选择)。
+
+公开包不包含第三方商业案例图集、客户照片、品牌 Logo 或商业字体。私人参考可留在用户自己的目录，按任务授权提供；也可在已安装技能下配置可选的 `local-references/index.md`。该目录不属于公共发行包，更新安装前单独备份，不要提交进公开仓库。
+
+## 安装
+
+安装的是 **skills/caseboard-ppt/** 整个文件夹，不是仅复制 SKILL.md，也不是直接上传包含本 README 的整个仓库 ZIP。
+
+### Claude Code
+
+将该文件夹复制到项目 `.claude/skills/caseboard-ppt/` 或个人 `~/.claude/skills/caseboard-ppt/`。例如 macOS/Linux，在本仓库根目录执行：
+
+```sh
+mkdir -p "$HOME/.claude/skills"
+cp -R skills/caseboard-ppt "$HOME/.claude/skills/"
+```
+
+仅适用于目标目录还不存在的首次安装。更新时先备份已有目录，再整体替换，避免旧文件混入。Windows 可用文件管理器复制到用户目录中的 `.claude/skills/`。在新会话中使用 `/caseboard-ppt` 或说明要制作案例板。
+
+### Claude 技能界面
+
+在支持自定义技能的界面进入 Customize → Skills，选择上传技能，上传发布包 `caseboard-ppt.zip` 并启用。确保会话允许所需文件与执行能力。ZIP 内容应为：
+
+```text
+caseboard-ppt.zip
+└── caseboard-ppt/
+    ├── SKILL.md
+    ├── LICENSE
+    ├── references/
+    ├── scripts/
+    ├── assets/
+    └── ...
+```
+
+### WorkBuddy
+
+在“专家·技能·连接器 → 技能 → 添加技能 → 上传技能”导入 `caseboard-ppt.zip`，启用后在对话中明确使用 caseboard-ppt。具体界面以客户端为准。
+
+官方文档支持本地包上传；本仓库不承诺任意 GitHub URL 都能在所有版本中一句话安装。市场发布是另外的步骤。
+
+### Codex（可选）
+
+将整个技能目录放入当前 Codex 配置的 skills 目录。包内 agents/openai.yaml 只是可选 UI 元数据，不影响其他平台读取核心技能。旧名 `build-editable-caseboard-ppt` 应备份后停用，避免同时发现两套重复技能。
+
+## 使用示例
+
+> 使用 caseboard-ppt，把这两页活动案例合成一页。保留原始照片、Logo 和数据，先做 16:9 整页图片稿，我确认后再制作可编辑 PPT。
+
+> 继续使用 caseboard-ppt。图片稿已确认，请忠实拆层，正文和数据可逐字编辑，主题字可以是独立透明 PNG；不要备注。
+
+> 这几页不要套同一个版式。先核对素材，为每个案例选择合适的主视觉与证据组织，再逐页出图片稿。
+
+## 可选工具与运行环境
+
+方法本身不依赖 Python。包内辅助脚本仅在宿主支持执行时使用：
+
+- `pptx_inventory.py`：Python 3.10+ 标准库，清点 PPTX 文字、媒体、对象和备注，支持原始媒体提取；不是视觉渲染器。
+- `build_pptx.py`：Python 3.10+、python-pptx、Pillow，按已经设计好的图层计划生成一页原生文本/形状与独立位图。不会自动设计、生成 SVG 或渲染 PPT。
+- `plan_lock.py`：锁定蓝本、计划和素材哈希，并核对独立的必选文字/图片清单；0.3.0 起基础构建器要求有效锁文件。
+- `verify_pptx.py`：保存后比对文字、字体、对象几何、原始图片字节、裁切和备注，发现漏图、改字、移位等问题。
+- `compare_renders.py`：生成并排、叠图与差异图，辅助人工验收，不计算美观分数。
+- 复杂 SVG、图表、特殊效果可由宿主或适合的公开引擎实现。不要为了迁就基础脚本改变批准版式。
+
+依赖和具体命令见 [平台能力说明](skills/caseboard-ppt/references/platforms.md)，图层结构见 [图层规范](skills/caseboard-ppt/references/layering.md)。不提供自动下载模型、上传客户素材或要求填写密钥的安装脚本。
+
+## 稳定性边界
+
+0.3.3 增加完整原图保护及保存后的文字框、图片遮罩检查，关闭文字自动缩放。用户否决构图会记录在项目或私有偏好中；审美审核与技术审核分开，不以脚本通过代替图片稿确认。
+
+
+选版先记录素材条件、采用理由和排除理由；确认后冻结坐标、裁切、换行、字体与资产。参见 [稳定制作与复现](skills/caseboard-ppt/references/reproducible-workflow.md)。这能约束重构，不意味着不同模型一定做出相同创意。
+
+0.3.0 已用一份真实的两页案例资料测试单页重构：14 张照片全部保留，38 个独立对象，两次构建的对象/媒体一致，同一环境下两次渲染像素一致。测试发现并修复了东亚字体声明、渲染环境中文字体发现及大数字中西文间距问题。图片稿与 PPT 仍存在渲染抗锯齿等差异；未宣称跨模型审美稳定或跨客户端验证通过。真实客户素材和测试输出不进入公开包。
+
+## 开发、打包与验证
+
+```sh
+python -m pip install -r requirements-dev.txt
+python tools/generate_layout_library.py
+python tools/generate_mechanism_library.py
+python tools/validate_package.py
+python -m unittest discover -s tests -v
+python tools/build_release.py
+```
+
+生成 `dist/caseboard-ppt.zip`。打包仅包含 Skill 的发布文件，不包含项目素材、私人参考或测试输出。测试不调用生成 API、不上传素材、不修改已安装技能。
+
+[验证记录与平台状态](docs/VALIDATION.md)明确区分本地工具测试、文档适配与真实客户端端到端测试。没有测试过的平台不会标为“已实测兼容”。
+
+## License 与资源
+
+原创指令、代码和构图示意使用 [MIT License](LICENSE)。见 [资源声明](THIRD_PARTY_NOTICES.md)。用户输入素材不因使用本 Skill 而转为开源资源；贡献者提交图片、字体或示例前必须说明可分发许可。
+
+## English summary
+
+An independent poster-first Agent Skill for editable caseboards. Compose a complete image from authentic project assets, approve the blueprint, then reconstruct individual PowerPoint layers. Body text and metrics remain native text; custom lettering may remain transparent PNG or genuine SVG paths with explicit editing limits. Install the entire `skills/caseboard-ppt` folder. Claude and WorkBuddy installation guidance is included; client end-to-end compatibility is not yet claimed. No proprietary runtime, commercial caseboard atlas, customer asset or font is bundled.
+
+Installation references: [Agent Skills](https://agentskills.io/specification), [Claude Code](https://code.claude.com/docs/en/skills), [Claude ZIP upload](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills), [WorkBuddy](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market). Checked 2026-11-30.

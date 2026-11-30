@@ -1,0 +1,100 @@
+[
+  {
+    "id": "P01",
+    "title": "身份人物",
+    "condition": "代言人 / 嘉宾 / 表演者",
+    "mechanism": "人物与主题字穿插",
+    "file": "P01.svg"
+  },
+  {
+    "id": "P02",
+    "title": "体验人物",
+    "condition": "用户 / 学生 / 家庭 / 创作者",
+    "mechanism": "环境留白与情绪叙事",
+    "file": "P02.svg"
+  },
+  {
+    "id": "P03",
+    "title": "人物关系",
+    "condition": "双人 / 团队 / 群像 / 合唱",
+    "mechanism": "主体关系围合主题",
+    "file": "P03.svg"
+  },
+  {
+    "id": "O01",
+    "title": "产品与道具",
+    "condition": "产品 / 包装 / 礼盒 / 细节",
+    "mechanism": "真实物体居中，机制与结果平衡",
+    "file": "O01.svg"
+  },
+  {
+    "id": "O02",
+    "title": "大型装置与载具",
+    "condition": "舞台装置 / 大巴 / 快闪店 / 巨型物料",
+    "mechanism": "横向轮廓带动版面",
+    "file": "O02.svg"
+  },
+  {
+    "id": "A01",
+    "title": "交互动作",
+    "condition": "投递 / 扫码 / 试饮 / 挑战 / 投票",
+    "mechanism": "动作方向连接步骤和结果",
+    "file": "A01.svg"
+  },
+  {
+    "id": "S01",
+    "title": "舞台与空间",
+    "condition": "演出 / 校园 / 展区 / 市集 / 地标",
+    "mechanism": "环境主导，证据沿场景边缘组织",
+    "file": "S01.svg"
+  },
+  {
+    "id": "S02",
+    "title": "人群与规模",
+    "condition": "观众 / 排队 / 集体参与",
+    "mechanism": "规模感与数值凭据分工",
+    "file": "S02.svg"
+  },
+  {
+    "id": "T01",
+    "title": "主题文字",
+    "condition": "宣言 / 创意主题 / 文化主张",
+    "mechanism": "文字形成主视觉，证据退居一侧",
+    "file": "T01.svg"
+  },
+  {
+    "id": "R01",
+    "title": "路线与覆盖",
+    "condition": "巡演 / 多校 / 多城 / 分阶段落地",
+    "mechanism": "经核实节点形成阅读路径",
+    "file": "R01.svg"
+  },
+  {
+    "id": "C01",
+    "title": "前后与变化",
+    "condition": "同对象前后 / 改善 / 阶段演进",
+    "mechanism": "可比材料成对，结果连接变化",
+    "file": "C01.svg"
+  },
+  {
+    "id": "D01",
+    "title": "成果与传播",
+    "condition": "后台数据 / UGC / 报道 / 成果材料",
+    "mechanism": "一个核心结果引领证据链",
+    "file": "D01.svg"
+  },
+  {
+    "id": "K01",
+    "title": "IP 与非人物角色",
+    "condition": "品牌 IP / 吉祥物 / 动物 / 玩偶",
+    "mechanism": "角色轮廓与主题相连",
+    "file": "K01.svg"
+  },
+  {
+    "id": "U01",
+    "title": "数字产品与界面",
+    "condition": "APP / 小程序 / 互动屏 / 线上服务",
+    "mechanism": "界面机制连接真实使用和结果",
+    "file": "U01.svg"
+  }
+]

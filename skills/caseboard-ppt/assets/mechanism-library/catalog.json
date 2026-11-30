@@ -1,0 +1,505 @@
+[
+  {
+    "id": "M01",
+    "number": 1,
+    "name": "环境留白",
+    "family": "摄影",
+    "subjects": [
+      "P02",
+      "S01",
+      "K01"
+    ],
+    "requires": "实景本身有可读留白，主体与品牌清晰",
+    "title_behavior": "顺应环境留白，不另切信息栏",
+    "evidence": "少量证据贴近场景下缘，结果留在安静区域",
+    "avoid": "把照片全面压暗、标题盖住现场标识",
+    "file": "M01.svg"
+  },
+  {
+    "id": "M02",
+    "number": 2,
+    "name": "人物叙事",
+    "family": "摄影",
+    "subjects": [
+      "P01",
+      "P02",
+      "K01"
+    ],
+    "requires": "有身份明确且姿态自然的完整人物或角色",
+    "title_behavior": "与视线或身体方向呼应",
+    "evidence": "简介与结果组成一个平衡区，细节靠近相关文字",
+    "avoid": "人物只是贴纸，背后堆满无关信息",
+    "file": "M02.svg"
+  },
+  {
+    "id": "M03",
+    "number": 3,
+    "name": "人群纵深",
+    "family": "摄影",
+    "subjects": [
+      "S01",
+      "S02",
+      "P03"
+    ],
+    "requires": "真实广角有前景人群、中景活动和远景焦点",
+    "title_behavior": "置于真实天空或建筑的低信息区域",
+    "evidence": "规模数据靠近人群，计数口径与记录单独关联",
+    "avoid": "人头被文字遮盖；照片被当作精确人数凭据",
+    "file": "M03.svg"
+  },
+  {
+    "id": "M04",
+    "number": 4,
+    "name": "双主体对话",
+    "family": "摄影",
+    "subjects": [
+      "P03",
+      "P02"
+    ],
+    "requires": "同场或关系已核实的两个主体，视线或动作有联系",
+    "title_behavior": "进入两者之间的视觉张力区",
+    "evidence": "对应证据分别靠近两侧，结果在关系的落点",
+    "avoid": "虚构同框；双方都大导致标题挤出画面",
+    "file": "M04.svg"
+  },
+  {
+    "id": "M05",
+    "number": 5,
+    "name": "巨字穿插",
+    "family": "字图",
+    "subjects": [
+      "T01",
+      "P01",
+      "K01"
+    ],
+    "requires": "短主题与可分离的真实主体，遮挡不损害识别",
+    "title_behavior": "字在主体后方形成大轮廓",
+    "evidence": "正文与证据退居一处，结果不再争夺第一焦点",
+    "avoid": "标题遮住脸、Logo或关键动作",
+    "file": "M05.svg"
+  },
+  {
+    "id": "M06",
+    "number": 6,
+    "name": "横向字桥",
+    "family": "字图",
+    "subjects": [
+      "T01",
+      "S01",
+      "O02"
+    ],
+    "requires": "主图具有横向连续性，主题可一行或两组展开",
+    "title_behavior": "横贯空间但避开关键识别区域",
+    "evidence": "证据在字桥下方有节奏集中，数据形成侧向平衡",
+    "avoid": "字桥变成整条纯色横栏，割裂上下画面",
+    "file": "M06.svg"
+  },
+  {
+    "id": "M07",
+    "number": 7,
+    "name": "轮廓绕排",
+    "family": "字图",
+    "subjects": [
+      "P01",
+      "O01",
+      "O02"
+    ],
+    "requires": "主体边界清楚且有足够空隙",
+    "title_behavior": "标题沿轮廓转折，正文保持规整",
+    "evidence": "结果与证据放在轮廓空隙，避免散点式漂浮",
+    "avoid": "硬绕每条曲线，导致正文碎裂和难读",
+    "file": "M07.svg"
+  },
+  {
+    "id": "M08",
+    "number": 8,
+    "name": "符号围合",
+    "family": "字图",
+    "subjects": [
+      "T01",
+      "K01",
+      "P03"
+    ],
+    "requires": "有合法可用的主题符号或可自创的非品牌图形",
+    "title_behavior": "字与图形共同形成围合边界",
+    "evidence": "中心为真实主体，边缘组织简洁结果与证据",
+    "avoid": "模仿品牌Logo造型；图形装饰挤压真实证据",
+    "file": "M08.svg"
+  },
+  {
+    "id": "M09",
+    "number": 9,
+    "name": "中央物件",
+    "family": "物件",
+    "subjects": [
+      "O01",
+      "O02",
+      "U01"
+    ],
+    "requires": "真实产品、装置或界面能独立解释项目",
+    "title_behavior": "主题短句跨上方，物件承担主视觉",
+    "evidence": "机制在一侧、结果在另一侧，细节接近物件",
+    "avoid": "抠图边缘不净；物件过小变成插图",
+    "file": "M09.svg"
+  },
+  {
+    "id": "M10",
+    "number": 10,
+    "name": "横向载体",
+    "family": "物件",
+    "subjects": [
+      "O02",
+      "S01"
+    ],
+    "requires": "大巴、建筑、装置等具有明显横向轮廓",
+    "title_behavior": "沿载体上缘或行进方向展开",
+    "evidence": "证据与数据集中于底部一条有主次的序列",
+    "avoid": "重复被否决的标题加矩形照片加三卡片结构",
+    "file": "M10.svg"
+  },
+  {
+    "id": "M11",
+    "number": 11,
+    "name": "局部放大",
+    "family": "物件",
+    "subjects": [
+      "O01",
+      "A01",
+      "U01"
+    ],
+    "requires": "完整图与同一对象的真实细节都可用",
+    "title_behavior": "短主题与局部特征呼应",
+    "evidence": "细节与全貌明确对应，数据附于功能或动作",
+    "avoid": "放大细节失去上下文；拉伸或重绘证据",
+    "file": "M11.svg"
+  },
+  {
+    "id": "M12",
+    "number": 12,
+    "name": "部件关系",
+    "family": "物件",
+    "subjects": [
+      "O01",
+      "U01",
+      "A01"
+    ],
+    "requires": "素材能说明真实组成或步骤，不需臆造内部结构",
+    "title_behavior": "主题统领，部件标注从属于主题",
+    "evidence": "按功能对应证据，结果只出现于完成处",
+    "avoid": "用概念爆炸图冒充产品真实结构",
+    "file": "M12.svg"
+  },
+  {
+    "id": "M13",
+    "number": 13,
+    "name": "触点聚焦",
+    "family": "动作",
+    "subjects": [
+      "A01",
+      "O01"
+    ],
+    "requires": "手、工具与触点清晰且来自真实素材",
+    "title_behavior": "与动作方向共同指向触点",
+    "evidence": "过程证据在触点附近，结果位于动作终点",
+    "avoid": "新增手势或改变真实操作方式",
+    "file": "M13.svg"
+  },
+  {
+    "id": "M14",
+    "number": 14,
+    "name": "动作递进",
+    "family": "动作",
+    "subjects": [
+      "A01",
+      "U01"
+    ],
+    "requires": "有可核实的起因、操作、反馈素材",
+    "title_behavior": "主题连接连续步骤，主步骤明显最大",
+    "evidence": "每步短图注，结果附于最后一步",
+    "avoid": "把流程做成一排等大卡片，丢失主视觉",
+    "file": "M14.svg"
+  },
+  {
+    "id": "M15",
+    "number": 15,
+    "name": "关系交汇",
+    "family": "动作",
+    "subjects": [
+      "P03",
+      "O01",
+      "A01"
+    ],
+    "requires": "相遇、交换、碰杯等真实关系能够说明创意",
+    "title_behavior": "聚焦两条运动方向的交点",
+    "evidence": "左右证据对应关系两端，结果归于中心下方",
+    "avoid": "两张无关照片被拼成虚构互动",
+    "file": "M15.svg"
+  },
+  {
+    "id": "M16",
+    "number": 16,
+    "name": "前后见证",
+    "family": "动作",
+    "subjects": [
+      "C01",
+      "O01",
+      "S01"
+    ],
+    "requires": "前后具有相同对象、可比视角与明确时间",
+    "title_behavior": "主题建立变化命题，前后标识准确",
+    "evidence": "差异标注靠近对象，结果依据测量或记录",
+    "avoid": "用不同光照或不同比例夸大效果",
+    "file": "M16.svg"
+  },
+  {
+    "id": "M17",
+    "number": 17,
+    "name": "中轴舞台",
+    "family": "空间",
+    "subjects": [
+      "S01",
+      "S02"
+    ],
+    "requires": "对称或近对称舞台，中心演出和品牌均清晰",
+    "title_behavior": "标题分列轴线两侧或上方，围合舞台",
+    "evidence": "照片组沿外缘集中，观众与舞台保持连贯",
+    "avoid": "留出独立空顶栏，舞台被标题挤到下面",
+    "file": "M17.svg"
+  },
+  {
+    "id": "M18",
+    "number": 18,
+    "name": "立面叙事",
+    "family": "空间",
+    "subjects": [
+      "S01",
+      "O02"
+    ],
+    "requires": "建筑、灯箱、店面或户外媒介有鲜明立面",
+    "title_behavior": "标题顺应立面水平线与垂直线",
+    "evidence": "执行证据靠近实际位置，结果利用外围留白",
+    "avoid": "把所有内容硬塞进建筑招牌，混淆真实广告",
+    "file": "M18.svg"
+  },
+  {
+    "id": "M19",
+    "number": 19,
+    "name": "路径引导",
+    "family": "空间",
+    "subjects": [
+      "R01",
+      "S01"
+    ],
+    "requires": "路线、动线、街景或流程具有真实关联",
+    "title_behavior": "主题沿路径起点或弯折处展开",
+    "evidence": "证据与节点绑定，结果带覆盖范围",
+    "avoid": "凭空添加地理联系；曲线只是装饰",
+    "file": "M19.svg"
+  },
+  {
+    "id": "M20",
+    "number": 20,
+    "name": "鸟瞰分布",
+    "family": "空间",
+    "subjects": [
+      "R01",
+      "S02",
+      "S01"
+    ],
+    "requires": "有真实鸟瞰、场地图或经核实的分布关系",
+    "title_behavior": "主题平衡总体图形，保留空间识别",
+    "evidence": "少数关键节点突出，总量与局部记录分开",
+    "avoid": "把示意地图当精确地理证明",
+    "file": "M20.svg"
+  },
+  {
+    "id": "M21",
+    "number": 21,
+    "name": "边角证据组",
+    "family": "编辑",
+    "subjects": [
+      "P01",
+      "S01",
+      "O01"
+    ],
+    "requires": "主图足够强，辅助图片数量有限",
+    "title_behavior": "主题与主图为第一层",
+    "evidence": "辅助图聚为一个角落的大小对比组，图注统一",
+    "avoid": "证据四散；每张图各自配一套标题",
+    "file": "M21.svg"
+  },
+  {
+    "id": "M22",
+    "number": 22,
+    "name": "连续证据带",
+    "family": "编辑",
+    "subjects": [
+      "S01",
+      "P03",
+      "O02"
+    ],
+    "requires": "多个真实执行环节需要同时保留",
+    "title_behavior": "主题与主视觉连续，图片带服从其边缘",
+    "evidence": "按叙事排序且有大小节奏，短图注跟随图片",
+    "avoid": "机械三等分；图片缩成无法辨识的胶片",
+    "file": "M22.svg"
+  },
+  {
+    "id": "M23",
+    "number": 23,
+    "name": "一主两证",
+    "family": "编辑",
+    "subjects": [
+      "C01",
+      "S01",
+      "P02"
+    ],
+    "requires": "一张主图与两组不同职责的证据",
+    "title_behavior": "主题紧连主图，辅助组不再另起大标题",
+    "evidence": "一组解释执行、一组支持结果；共享对齐关系",
+    "avoid": "成为三张互相独立的拼图海报",
+    "file": "M23.svg"
+  },
+  {
+    "id": "M24",
+    "number": 24,
+    "name": "编辑跨页",
+    "family": "编辑",
+    "subjects": [
+      "D01",
+      "U01",
+      "R01"
+    ],
+    "requires": "没有足够强的单张主图，但事实与证据丰富",
+    "title_behavior": "主题跨越阅读区域，主证据明显放大",
+    "evidence": "不等大的证据按阅读顺序成组，简介与结果有归属",
+    "avoid": "均匀网格素材表；用大黑白色块强分左右",
+    "file": "M24.svg"
+  },
+  {
+    "id": "M25",
+    "number": 25,
+    "name": "结果成形",
+    "family": "数据",
+    "subjects": [
+      "D01",
+      "S02",
+      "R01"
+    ],
+    "requires": "一项真实结果足以支撑主题且单位范围明确",
+    "title_behavior": "主题与主结果建立大小对比",
+    "evidence": "真实执行图贴合数字附近；数值来源在内部记录",
+    "avoid": "凭空生成数字；大数字掩盖主张和口径",
+    "file": "M25.svg"
+  },
+  {
+    "id": "M26",
+    "number": 26,
+    "name": "结果侧脊",
+    "family": "数据",
+    "subjects": [
+      "D01",
+      "P01",
+      "S01"
+    ],
+    "requires": "两至四项相关、可验证结果适合纵向比较",
+    "title_behavior": "主题跟随主体，结果侧向形成稳定节奏",
+    "evidence": "每项数据附近保留单位和对应证据关系",
+    "avoid": "独立色块变成侧边仪表盘；单位过小",
+    "file": "M26.svg"
+  },
+  {
+    "id": "M27",
+    "number": 27,
+    "name": "覆盖网络",
+    "family": "数据",
+    "subjects": [
+      "R01",
+      "D01"
+    ],
+    "requires": "多校、多城或多场次名单与统计口径可核实",
+    "title_behavior": "主题连接覆盖主张和核心现场",
+    "evidence": "名单与少量代表场景对应，学校/城市/场次分别统计",
+    "avoid": "一张照片被宣称覆盖所有地点；地图编造位置",
+    "file": "M27.svg"
+  },
+  {
+    "id": "M28",
+    "number": 28,
+    "name": "传播证据云",
+    "family": "数据",
+    "subjects": [
+      "D01",
+      "U01"
+    ],
+    "requires": "有真实报道、社交或UGC截图并可核对",
+    "title_behavior": "主题和一个主要画面固定焦点",
+    "evidence": "截图集中且有主次，只选择可辨识信息",
+    "avoid": "堆假界面；截图数量被当曝光量",
+    "file": "M28.svg"
+  },
+  {
+    "id": "M29",
+    "number": 29,
+    "name": "中央圆场",
+    "family": "概念",
+    "subjects": [
+      "S01",
+      "O01",
+      "K01"
+    ],
+    "requires": "舞台、装置或主题具有自然圆形或围合关系",
+    "title_behavior": "主题分两侧或沿大圆外缘",
+    "evidence": "数据与证明分组围绕，保持中心完整",
+    "avoid": "把矩形图强裁圆导致原Logo和主体丢失",
+    "file": "M29.svg"
+  },
+  {
+    "id": "M30",
+    "number": 30,
+    "name": "斜向透视",
+    "family": "概念",
+    "subjects": [
+      "O02",
+      "A01",
+      "P01"
+    ],
+    "requires": "真实主图有明显运动、透视或斜向轮廓",
+    "title_behavior": "主题与动势协调，正文仍保持易读",
+    "evidence": "结果在动势终点，证据沿稳定边缘集中",
+    "avoid": "无意义倾斜照片和小字造成眩乱",
+    "file": "M30.svg"
+  },
+  {
+    "id": "M31",
+    "number": 31,
+    "name": "前景层次",
+    "family": "概念",
+    "subjects": [
+      "P01",
+      "O01",
+      "K01"
+    ],
+    "requires": "可用前景与背景存在真实或明确概念关系",
+    "title_behavior": "主题进入中景，前景不遮挡关键字",
+    "evidence": "真实证据退至背景安静区域，结果与前景平衡",
+    "avoid": "概念装饰被误认成真实项目场景",
+    "file": "M31.svg"
+  },
+  {
+    "id": "M32",
+    "number": 32,
+    "name": "环境框景",
+    "family": "概念",
+    "subjects": [
+      "O01",
+      "S01",
+      "P02"
+    ],
+    "requires": "门、窗、树冠、包装等自然边界能组织画面",
+    "title_behavior": "主题依靠框景留白形成整体",
+    "evidence": "证据靠近框边，结果集中一处而不另切底栏",
+    "avoid": "把画面切成多个孤立框，或借框景过度裁切",
+    "file": "M32.svg"
+  }
+]

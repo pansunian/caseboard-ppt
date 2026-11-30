@@ -1,0 +1,2 @@
+-r skills/caseboard-ppt/requirements.txt
+PyYAML>=6,<7
