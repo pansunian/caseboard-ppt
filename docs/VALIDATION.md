@@ -2,7 +2,7 @@
 
 Version 0.3.2 adds full-frame source-photo protection and a separate art-direction review. Earlier reconstruction/render results below remain the 0.3.0 baseline.
 
-Checked 2026-11-30. This is a preparation release, not official certification or a guarantee of aesthetic consistency.
+Checked 2026-11-30. Version 0.4.0 is publicly released; these checks are not official certification or a guarantee of aesthetic consistency.
 
 | Check | Status | Scope |
 |---|---|---|
@@ -15,7 +15,7 @@ Checked 2026-11-30. This is a preparation release, not official certification or
 | Same-input repetition | Passed locally | Two builds from one locked plan have identical object/media inventories; two LibreOffice renders have identical pixels in the same environment |
 | Poster vs saved PPTX | Visually reviewed locally | Side-by-side and overlay review; corrected missing CJK glyphs, baseline offsets and mixed-script data spacing; antialiasing/resampling differences remain, no pixel-perfect claim |
 | Claude / WorkBuddy clients | Not client-tested | Installation guidance adapted; no claim of end-to-end client compatibility |
-| Windows/Linux CI | Prepared, not run on GitHub | Local test success is not a remote-CI result |
+| Windows/Linux CI | Passed on GitHub | Windows and Ubuntu, Python 3.10 and 3.12; metadata validation, all 24 helper tests and package build |
 | Cross-model art direction | Not established | This test reused a prior complete poster composition; it is not an independent model test of selecting/designing unseen cases |
 | PowerPoint UI editing | Not performed | Native object structure checked programmatically; saved output rendered with LibreOffice, not opened and edited in PowerPoint |
 
@@ -58,3 +58,7 @@ The private source collections were recovered and all 141 PDF pages were visuall
 The private index records every position, its page and within-page location, visual type, a candidate mechanism and review limits. It is retained locally, not shipped. The 32 public mechanism cards are original generic studies, not one-to-one copies of the source boards; related cards also express synthesis from the poster workflow. They supplement the 14 subject categories, and neither count represents a complete census of commercial cases.
 
 Four overview sheets containing all 32 new cards were rendered with a CJK-capable font configuration and visually inspected. Metadata, in-package links, subject cross-references and SVG external-resource checks passed. Mutation probes confirmed rejection of an unknown subject ID and an external image dependency in an overview. All 24 existing reconstruction tests still pass. A freshly extracted 0.4.0 installation ZIP passed validation and matched the source byte-for-byte. This is reference-library and packaging validation, not a new real-case poster acceptance test or cross-model/client aesthetic guarantee.
+
+## Public release verification
+
+The [first GitHub CI run](https://github.com/pansunian/caseboard-ppt/actions/runs/46391638302) passed all four OS/Python combinations for commit `92bda868a1c75f94a21a78fb9c86fe02d1f95646`, the v0.4.0 release target. The public repository reports MIT licensing. The published installation ZIP was downloaded again and matched the local artifact and release manifest SHA-256: `5127fe1cd637a0dc37d134b1ff549c79e49a5ec3cda3f741abc9419e9e9d4364`. These results do not extend to desktop-client visual editing or design quality.
