@@ -1,14 +1,52 @@
 # caseboard-ppt
 
-**先设计一张完整的案例海报，再忠实重构成可编辑、可替换素材的 PowerPoint。**
+**帮助大家设计用于奖项评选的 Caseboard 案例板，也能将项目案例制作成可编辑 PPT。**
 
-面向品牌案例、活动复盘、创意 Caseboard 和单页案例整合。输入真实照片、Logo、主题文字、简介与核实的数据；输出按幻灯片比例设计的图片预览，以及批准后制作的分层 PPTX。
+将真实照片、品牌素材、主题文字、项目简介与核实的数据，组织成一张能讲清创意、执行与成果的完整案例海报。先完成图片版设计，确认后再忠实重构为可编辑、可替换素材的 PowerPoint。
 
-这是独立的 Agent Skill：不依赖其他 Skill，不要求某个品牌的生图 API。制作与查看图片、执行代码和渲染文件仍需宿主环境提供。当前版本 **0.4.0**，采用 MIT 开源许可。
+- **奖项评选 Caseboard**：根据提供的奖项要求与项目素材，梳理项目背景、创意主张、执行亮点和成效证据，设计有清晰视觉重点的案例板。
+- **项目案例 PPT**：用于项目介绍、品牌提案、活动复盘和案例展示，支持把多页素材整合成单页案例；正文、数据、图注可编辑，照片与 Logo 可分别替换。
+
+有指定的参赛尺寸、比例和内容要求时，以评选要求为准；未指定时，默认按 16:9 设计。
+
+本项目在 **Codex** 中开发、使用并持续改进，Codex 是主要使用环境。同时提供 Claude 和 WorkBuddy 的安装说明，这两个客户端尚未完成端到端实测。
+
+这是独立的 Agent Skill，不依赖其他 Skill 或指定品牌的生图 API；文件读取、图片设计、代码执行和 PPT 渲染能力由宿主环境提供。当前版本 **0.4.1**，采用 MIT 开源许可。
 
 **[下载安装包 caseboard-ppt.zip](https://github.com/pansunian/caseboard-ppt/releases/latest/download/caseboard-ppt.zip)** · [版本说明](https://github.com/pansunian/caseboard-ppt/releases) · [MIT License](LICENSE)
 
-Claude / WorkBuddy 上传技能时使用上面的安装包。GitHub 的 **Code → Download ZIP** 下载的是整个源码仓库，不能直接当作技能包上传。
+Codex 用户可按下方步骤直接从 GitHub 安装。手动安装或在其他平台上传时使用上面的技能 ZIP；GitHub 的 **Code → Download ZIP** 下载的是整个源码仓库。
+
+## Codex 快速开始
+
+### 1. 安装
+
+在提供 `skill-installer` 的 Codex 会话中，直接发送：
+
+```text
+使用 $skill-installer 安装这个技能：
+https://github.com/pansunian/caseboard-ppt/tree/main/skills/caseboard-ppt
+```
+
+也可以下载 `caseboard-ppt.zip`，将其中完整的 `caseboard-ppt` 文件夹解压到当前 Codex 配置的技能目录。上述安装器默认使用 `$CODEX_HOME/skills`，未自定义时为 `~/.codex/skills`。不要只复制 SKILL.md。更新已有安装时先备份，并保留自己的 `local-references/` 私有资料。
+
+### 2. 调用
+
+安装完成后，在下一条消息中输入下面的文字，并附上案例 PPT、照片或素材路径；`$caseboard-ppt` 是需要输入的技能名称，包含开头的 `$`：
+
+```text
+$caseboard-ppt
+根据我提供的项目资料和评选要求，设计一页用于奖项评选的 Caseboard 案例板。突出创意、执行亮点和成果证据，保留原始照片、Logo 与准确数据。先给我完整图片稿，我确认后再做可编辑 PPT。
+```
+
+图片稿确认后继续：
+
+```text
+$caseboard-ppt
+按刚才确认的图片稿制作可编辑 PPT。正文、数据和图注使用原生文字，照片与 Logo 分别保留为可替换图层。
+```
+
+若当前客户端尚未发现新技能，重新开启会话后再调用。需要的制作能力与验证范围见 [平台说明](skills/caseboard-ppt/references/platforms.md)和[验证记录](docs/VALIDATION.md)。
 
 ## 设计思路
 
@@ -42,9 +80,9 @@ Claude / WorkBuddy 上传技能时使用上面的安装包。GitHub 的 **Code �
 
 公开包不包含第三方商业案例图集、客户照片、品牌 Logo 或商业字体。私人参考可留在用户自己的目录，按任务授权提供；也可在已安装技能下配置可选的 `local-references/index.md`。该目录不属于公共发行包，更新安装前单独备份，不要提交进公开仓库。
 
-## 安装
+## 其他平台安装
 
-安装的是 **skills/caseboard-ppt/** 整个文件夹，不是仅复制 SKILL.md，也不是直接上传包含本 README 的整个仓库 ZIP。
+Claude 和 WorkBuddy 的安装方式如下；目前属于文档适配，尚未完成客户端端到端实测。安装的是 **skills/caseboard-ppt/** 整个文件夹，不是仅复制 SKILL.md，也不是直接上传包含本 README 的整个仓库 ZIP。
 
 ### Claude Code
 
@@ -77,10 +115,6 @@ caseboard-ppt.zip
 在“专家·技能·连接器 → 技能 → 添加技能 → 上传技能”导入 `caseboard-ppt.zip`，启用后在对话中明确使用 caseboard-ppt。具体界面以客户端为准。
 
 官方文档支持本地包上传；本仓库不承诺任意 GitHub URL 都能在所有版本中一句话安装。市场发布是另外的步骤。
-
-### Codex（可选）
-
-将整个技能目录放入当前 Codex 配置的 skills 目录。包内 agents/openai.yaml 只是可选 UI 元数据，不影响其他平台读取核心技能。旧名 `build-editable-caseboard-ppt` 应备份后停用，避免同时发现两套重复技能。
 
 ## 使用示例
 
@@ -133,6 +167,6 @@ python tools/build_release.py
 
 ## English summary
 
-An independent poster-first Agent Skill for editable caseboards. Compose a complete image from authentic project assets, approve the blueprint, then reconstruct individual PowerPoint layers. Body text and metrics remain native text; custom lettering may remain transparent PNG or genuine SVG paths with explicit editing limits. Install the entire `skills/caseboard-ppt` folder. Claude and WorkBuddy installation guidance is included; client end-to-end compatibility is not yet claimed. No proprietary runtime, commercial caseboard atlas, customer asset or font is bundled.
+A Codex-first Skill for designing award-entry Caseboards and editable project case-study presentations. Organize authentic project materials into a complete poster that communicates the idea, execution and supported results. Follow supplied award specifications, approve the image blueprint, then reconstruct individual PowerPoint layers. Body text and metrics remain native text; custom lettering may remain transparent PNG or genuine SVG paths with explicit editing limits. Install the entire `skills/caseboard-ppt` folder and invoke `$caseboard-ppt` in Codex. Claude and WorkBuddy installation guidance is also included, but those clients have not been end-to-end tested. No proprietary runtime, commercial caseboard atlas, customer asset or font is bundled.
 
-Installation references: [Agent Skills](https://agentskills.io/specification), [Claude Code](https://code.claude.com/docs/en/skills), [Claude ZIP upload](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills), [WorkBuddy](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market). Checked 2026-11-30.
+Installation references: [Codex skill installer](https://github.com/openai/skills/tree/main/skills/.system/skill-installer), [Agent Skills](https://agentskills.io/specification), [Claude Code](https://code.claude.com/docs/en/skills), [Claude ZIP upload](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills), [WorkBuddy](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market). Codex instructions checked against the locally available skill installer; other references checked 2026-11-30.

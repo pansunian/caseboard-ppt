@@ -1,14 +1,14 @@
 ---
 name: caseboard-ppt
-description: "Design caseboards from supplied photos, logos, theme copy and verified data: first compose a complete poster at the slide aspect ratio, then reconstruct the approved design as a layered editable PPTX. Use for 案例板、单页案例、案例海报转PPT、Caseboard redesigns and revisions to their previews. Not a general report-deck or text-extraction workflow."
+description: "Design award-entry Caseboards and editable project case-study presentations from authentic photos, logos, theme copy and verified data. Follow supplied award or slide specifications, compose a complete poster first, then reconstruct the approved design as a layered editable PPTX. Use for 奖项评选案例板、参赛 Caseboard、项目案例PPT、单页案例整合 and preview revisions. Not a general report-deck or text-extraction workflow."
 license: MIT
 metadata:
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 
 # Caseboard PPT
 
-把用户提供的真实照片、主题文字、Logo、图标、简介和数据，设计成具有明确视觉中心的完整海报，再按 PowerPoint 对象逻辑重构为可编辑 PPT。
+帮助用户设计用于奖项评选的 Caseboard 案例板，也支持制作可编辑的项目案例 PPT。把真实照片、主题文字、Logo、图标、项目简介和核实的数据，组织成讲清创意、执行与成果的完整海报，再按 PowerPoint 对象逻辑重构为可编辑 PPT。
 
 **核心顺序：核对素材 → 整页海报图片 → 锁定设计蓝本 → 独立图层重构 → 保存后的 PPT 对照验收。**
 
@@ -25,7 +25,7 @@ metadata:
 
 ## 1. 确认输入和能力
 
-先读取文件和已有上下文，避免重新询问已知信息。确认比例（默认 16:9）、页数、必须保留内容、所需编辑范围和审批方式。
+先读取文件和已有上下文，避免重新询问已知信息。确认比例（默认 16:9）、页数、必须保留内容、所需编辑范围和审批方式。用于奖项评选时，优先遵循用户提供的参赛尺寸、比例、必填内容与交付格式；不把普通项目案例 PPT 的默认规格套到所有奖项。
 
 字体优先遵从客户品牌规范；未指定时默认思源黑体，客户要求宋体风格时优先思源宋体。主题设计字可独立处理，详见 [字体选择](references/art-direction.md#字体选择)。
 

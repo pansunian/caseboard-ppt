@@ -1,4 +1,6 @@
-# Validation status — 0.4.0
+# Validation status — 0.4.1
+
+Version 0.4.1 updates positioning, Codex-first instructions and discovery metadata. The reconstruction scripts and reference diagrams are unchanged; the dated technical checks below identify the versions they exercised.
 
 Version 0.3.2 adds full-frame source-photo protection and a separate art-direction review. Earlier reconstruction/render results below remain the 0.3.0 baseline.
 
@@ -14,6 +16,7 @@ Checked 2026-11-30. Version 0.4.0 is publicly released; these checks are not off
 | Real-case content checks | Passed locally | All required text fragments found after saved PPTX was rendered to an internal PDF; photo bytes and crops checked; no speaker notes; source file unchanged |
 | Same-input repetition | Passed locally | Two builds from one locked plan have identical object/media inventories; two LibreOffice renders have identical pixels in the same environment |
 | Poster vs saved PPTX | Visually reviewed locally | Side-by-side and overlay review; corrected missing CJK glyphs, baseline offsets and mixed-script data spacing; antialiasing/resampling differences remain, no pixel-perfect claim |
+| Codex | Primary development and use environment | Real-case material inspection, poster iteration, helper execution and local LibreOffice rendering; not a claim of PowerPoint UI testing |
 | Claude / WorkBuddy clients | Not client-tested | Installation guidance adapted; no claim of end-to-end client compatibility |
 | Windows/Linux CI | Passed on GitHub | Windows and Ubuntu, Python 3.10 and 3.12; metadata validation, all 24 helper tests and package build |
 | Cross-model art direction | Not established | This test reused a prior complete poster composition; it is not an independent model test of selecting/designing unseen cases |
