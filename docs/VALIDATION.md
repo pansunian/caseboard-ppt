@@ -1,4 +1,11 @@
-# Validation status — 0.4.1
+# Validation status — 0.5.1
+
+## 0.5.1 checks — 2026-12-01
+
+- Self-review followed the default reading path through SKILL.md and related references. Mandatory atlas browsing, mechanism IDs and alternative-rejection records were removed; optional library entries no longer route agents back into a mandatory selection sequence.
+- Manual scenario review: a new editable-PPT request starts with AI image design and waits for preview confirmation; requested image revisions stay in the image stage; approval of a displayed version proceeds without asking again; explicit waiver permits direct work; unavailable image capability is disclosed with a choice of fallback; an explicit request to use composition references permits targeted reading. This is a document-level behavioral review, not an independent agent or image-generation benchmark.
+- Local skill-creator validator: passed. Repository metadata/link/privacy validation: passed. Existing helper regression suite: 24/24 passed. Release ZIP built and checked for private references and customer material.
+- Only workflow documentation and metadata changed. Reconstruction code and reference artwork are unchanged. These checks do not establish improved aesthetic quality, cross-model adherence, or PowerPoint UI compatibility. Remote CI status is reported separately after pushing.
 
 Version 0.4.1 updates positioning, Codex-first instructions and discovery metadata. The reconstruction scripts and reference diagrams are unchanged; the dated technical checks below identify the versions they exercised.
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.1
+
+- Make AI image design and user confirmation the default workflow before editable PPT reconstruction. A generic request to make a PPT is not approval of an unseen image.
+- Remove mandatory composition-library reading, mechanism selection and alternative-rejection records from the first-draft path. Keep libraries as opt-in, problem-specific references.
+- Align all related references and the discovery prompt with this workflow. Preserve original photographic evidence and approved design fidelity.
+- Add focused checks for transparency, cutout edges, perspective, label layering and layout drift after master cleanup.
+- Reconstruction scripts and synthetic fixtures are unchanged.
+
+
 ## 0.4.1
 
 - Clarify the primary purpose: award-entry Caseboard design, also usable for editable project case-study PPTs.

@@ -1,16 +1,16 @@
 ---
 name: caseboard-ppt
-description: "Design award-entry Caseboards and editable project case-study presentations from authentic photos, logos, theme copy and verified data. Follow supplied award or slide specifications, compose a complete poster first, then reconstruct the approved design as a layered editable PPTX. Use for 奖项评选案例板、参赛 Caseboard、项目案例PPT、单页案例整合 and preview revisions. Not a general report-deck or text-extraction workflow."
+description: "Design award-entry Caseboards and editable project case-study presentations from authentic photos, logos, theme copy and verified data. Follow supplied award or slide specifications, use the agent’s image-generation/editing capability to design a complete preview first, wait for the user to confirm that image, then reconstruct the approved design as a layered editable PPTX. Use for 奖项评选案例板、参赛 Caseboard、项目案例PPT、单页案例整合 and preview revisions. Not a general report-deck or text-extraction workflow."
 license: MIT
 metadata:
-  version: "0.4.1"
+  version: "0.5.1"
 ---
 
 # Caseboard PPT
 
 帮助用户设计用于奖项评选的 Caseboard 案例板，也支持制作可编辑的项目案例 PPT。把真实照片、主题文字、Logo、图标、项目简介和核实的数据，组织成讲清创意、执行与成果的完整海报，再按 PowerPoint 对象逻辑重构为可编辑 PPT。
 
-**核心顺序：核对素材 → 整页海报图片 → 锁定设计蓝本 → 独立图层重构 → 保存后的 PPT 对照验收。**
+**核心顺序：核对素材 → AI 图片能力设计整页预览 → 用户回复确认图片 → 锁定设计蓝本 → 独立图层重构 → 保存后的 PPT 对照验收。**
 
 先以平面设计师的判断解决构图，不因 PPT 易实现而降低设计。图片稿是制作规格，不是最终 PPT 的唯一背景对象。本 Skill 自包含，不要求安装另一个 Skill；具体软件能力由运行环境提供。
 
@@ -33,27 +33,27 @@ metadata:
 
 对已有 PPT，查看源页并提取原始媒体、文本和裁切关系。可用 [PPT 清点脚本](scripts/pptx_inventory.py) 提供结构记录，但它不渲染页面、不能代替看图。记录每个素材的用途、尺寸、焦点和来源；区分全景、动作、细节、人流、传播证明与风格参考。
 
-## 2. 选择适合本案的构图
+## 2. 从项目与真实素材形成设计简报
 
-先读取当前用户已否决的构图与照片保护要求；同一结构换色、镜像或换素材不视为新方案。具体禁用项保存在用户/项目记录，不把个人偏好扩展成所有安装用户的通用禁令。
+先读取用户的审美要求、已确认设计和已否决方向，明确本页要证明什么、必须保留哪些真实画面、主题文字与品牌规范、数据由什么支持。阅读 [主题—数据—证据](references/evidence-design.md) 核对事实与证明关系；素材清单是内容约束，不预设照片框、左右分栏或卡片数量。
 
-读取 [素材分类与选型](references/visual-taxonomy.md)、[主题—数据—证据](references/evidence-design.md)，再结合 [构图与参考使用](references/art-direction.md) 选择方向。现有 [14 类主体卡](references/layout-library.md) 用于识别素材，不是全部版式；再按 [32 种构图机制](references/mechanism-library.md) 的条件与失败边界比较方向，查看相关独立卡及总览。主体类型与构图机制交叉选择，同样的人物、舞台或产品不自动使用同一布局。占位卡不是固定坐标模板或项目证据。
+默认不读取构图库、结构总览、14 类主体卡或 32 种机制卡，不要求选择类型编号、机制编号、备选方案或记录排除理由。直接依据项目简报、原图特点和用户审美要求，让 AI 图片能力设计完整画面。不要先安排“大标题区、主图区、证据栏”，再让图片模型填空；也不要仅用图片模型补背景或装饰，主体排版仍沿用预先搭好的普通 PPT。
 
-有用户参考图时，实际查看可访问的参考，选择一个主要借鉴机制，记录借鉴的是主次关系、字与图的融合还是证据组织。没有参考图时，根据素材和内置方法独立设计，不能虚构“看过用户历史参考”。参考图不是本 Skill 的运行前提。
+有用户提供或已确认的参考图时，实际查看并借鉴其整体视觉关系；不要用构图库替代用户参考。没有参考时自主设计，不能虚构看过历史设计。只有用户要求比较方案时，才需要给出多个设计方向。
 
-用户要求整理参考全集时，先核对原始文件、页数、页内多图、重复和变体；不能把精选缩略图的数量当作完整资料量。活动案例与纯视觉/趋势页面分别标记，后者只用于构图借鉴。记录实际查看范围，索引和原商业图留在私人目录；公开机制卡独立绘制，不将商业原图抹掉内容后直接分发。
+构图库是可选诊断资料：仅当用户明确要求查阅，或完整图片初稿出现已识别的具体问题且需要针对性参考时，才查 [构图与参考使用](references/art-direction.md)、[素材分类](references/visual-taxonomy.md)、[主体卡](references/layout-library.md) 或 [机制卡](references/mechanism-library.md)。按问题打开最少必要内容，不浏览全部总览；阅读后回到图片阶段改稿，不直接套卡生成 PPT。没有用户参考或只是“需要设计”不算调用构图库的理由。
 
-内部明确：这页证明什么、哪个真实画面最能表达、标题怎样参与构图、每个核心数据由什么记录支持、图片是直接凭据还是执行/氛围佐证。按主体类型与叙事作用分类素材；同一张明星、舞台或人群照片不自动决定构图。用户委托设计时自主选择最合适的方向；用户要求比较方案时再给不同构图。
+用户要求整理参考全集时，再核对原始文件、页数、重复与变体；私人商业原图和索引留在私人目录，不进入公共技能包。
 
-按 [稳定制作与复现](references/reproducible-workflow.md) 记录选版依据与最接近备选被排除的原因。先满足真实素材和内容条件，再做审美选择；不以随机换模板制造多样性。
-
-多页统一信息层级、留白和图片处理，按案例变化主视觉机制。换颜色不算换构图；也不为了不同而任意改变已经合适的版式。照片主导时标题可以克制，文字主导时才让主题字承担主要视觉。
+多页可保持品牌气质和信息层级一致，但不强制相同框架，也不为变化而改变已合适的设计。记录按 [稳定制作与复现](references/reproducible-workflow.md) 执行，重点保存素材身份、用户确认版本和转换参数，不增加选模板流程。
 
 ## 3. 先完成海报图片
 
 读取 [海报设计流程](references/poster-workflow.md)。按目标比例，完成包含实际照片、原始 Logo、准确文字、数据和图注的整页 PNG/JPG 预览；不能只提交背景、空框或生图字稿作为整页效果。
 
-有生图工具时，可用它设计背景、字稿和装饰，再以原始素材完成合成。没有生图工具时，用已有素材、排版/绘图工具和合法可用字体完成同一阶段。无论实现方式，都先看整页效果，再做 PPT。
+默认先调用智能体实际可用的图像生成/编辑能力，设计整页宣传图的构图、主题字、色彩与视觉关系；不能先用 PPT 代码摆框，再把截图当作 AI 设计稿。将真实素材作为参考并按原始文件合成证据照片、Logo、截图和准确文案，防止生成模型改写内容。若 AI 预览改动了证据，先替回原图并修正预览，再交用户确认。
+
+图片能力不可用时，明确说明并请求用户选择提供设计图或改用现有素材合成；不能静默跳到 PPT 制作。用户明确指定不用 AI 图片设计时遵从其要求，仍先确认完整图片稿。
 
 优先保留设计源文件和独立素材。所谓“拆层”是复用素材、提取必要字稿并恢复对象关系，不是先把所有东西压平后再用 AI 重画。
 
@@ -61,7 +61,7 @@ metadata:
 
 先通过 [海报构图检查](references/poster-workflow.md#海报构图检查)，再检查技术参数。输出 PNG、对象可编辑、文字未溢出不等于海报设计合格；构图被用户否决时回到图片设计阶段，不能自行批准后直接重构。
 
-按用户的审批方式展示完整预览。要求先确认时等待确认；已批准或已明确授权自主完成时继续，不重复索要许可。只改字、数据或 Logo 不自动重启整套选版。
+默认必须展示完整图片预览并等待用户回复确认后，才进入可编辑 PPT 制作。用户对展示版本回复“按这一版做 PPT”“第二张可以”等可视为该版本确认，不重复询问。用户要求改图时先改图片、再次展示，待确认后转换；沉默、时间经过、“开始做”“帮我做可编辑 PPT”或泛称“自主完成”不自动等于确认尚未展示的图片稿。只有用户明确表示跳过图片确认、允许直接制作时才可豁免此节点，并记录原话。已确认稿的局部字词、数据或 Logo 修正按明确指令执行，不重新选择构图；更换主图、主体裁切或整体构图需更新图片稿并确认。
 
 自主选择设计方向不等于获准跳过已有的图片稿确认约定。沿用当前会话已确定的审批方式；不能仅凭一句“制作可编辑 PPT”自行撤销用户此前要求的确认节点。
 
@@ -81,7 +81,7 @@ metadata:
 
 读取 [质量验收](references/quality-gate.md)。比较的是保存后重新打开/渲染的 PPT 与活动蓝本，不只是制作画布。
 
-检查原始素材身份与覆盖、字体、换行、图片裁切、透明边缘、Logo、图注、数据单位、边距和图层可替换性。缩略图检查焦点与重复构图。修复具体差异再交付，不用自评分或导出成功代替验收。
+特别检查透明 PNG 是否真正含 alpha、渐变方向及透明端是否正确、底部照片是否被遮住、Logo 是否残底或锯齿、人物头发边缘是否干净、小标题文字与装饰块是否一同位于照片上方。检查原始素材身份与覆盖、字体、换行、图片裁切、透明边缘、Logo、图注、数据单位、边距和图层可替换性。缩略图检查焦点与重复构图。修复具体差异再交付，不用自评分或导出成功代替验收。
 
 基础构建器可用 [保存文件检查](scripts/verify_pptx.py) 核对原始图片、文字与对象参数，再用 [渲染对照](scripts/compare_renders.py) 查看差异。实际视觉检查不能由文件哈希、结构通过或像素差值替代。评估稳定性时区分同输入重构一致、同模型设计表现和跨平台兼容，分别报告测试范围。
 
