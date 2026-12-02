@@ -7,11 +7,11 @@
 - **奖项评选 Caseboard**：根据提供的奖项要求与项目素材，梳理项目背景、创意主张、执行亮点和成效证据，设计有清晰视觉重点的案例板。
 - **项目案例 PPT**：用于项目介绍、品牌提案、活动复盘和案例展示，支持把多页素材整合成单页案例；正文、数据、图注可编辑，照片与 Logo 可分别替换。
 
-有指定的参赛尺寸、比例和内容要求时，以评选要求为准；未指定时，默认按 16:9 设计。
+有指定的参赛尺寸、比例和内容要求时，以评选要求为准；常规画布默认横版 16:9，设计前可选择 16:10 或自定义比例。已有尺寸约定时直接沿用。
 
 本项目在 **Codex** 中开发、使用并持续改进，Codex 是主要使用环境。同时提供 Claude 和 WorkBuddy 的安装说明，这两个客户端尚未完成端到端实测。
 
-这是独立的 Agent Skill，不依赖其他 Skill 或指定品牌的生图 API；文件读取、图片设计、代码执行和 PPT 渲染能力由宿主环境提供。当前版本 **0.5.1**，采用 MIT 开源许可。
+这是独立的 Agent Skill，不依赖其他 Skill 或指定品牌的生图 API；文件读取、图片设计、代码执行和 PPT 渲染能力由宿主环境提供。当前版本 **0.5.4**，采用 MIT 开源许可。
 
 **[下载安装包 caseboard-ppt.zip](https://github.com/pansunian/caseboard-ppt/releases/latest/download/caseboard-ppt.zip)** · [版本说明](https://github.com/pansunian/caseboard-ppt/releases) · [MIT License](LICENSE)
 
@@ -54,13 +54,15 @@ $caseboard-ppt
 整理真实素材 → AI 图片能力设计整页预览 → 用户回复确认图片 → 忠实重构可编辑 PPT → 保存后对照验收
 ```
 
-先站在平面海报角度设计。不会直接将整页截图当作最终 PPT，也不会为了让代码容易实现而换成普通模板。
+先从 Caseboard 的创意、执行与成果叙事出发，以平面设计的方式组织完整画面。不会直接将整页截图当作最终 PPT，也不会为了让代码容易实现而换成普通模板。
 
 - 正文、数据和图注使用 PPT 原生文本。
 - 每张照片、Logo、图标分别作为可替换对象。
-- 特殊主题字保留透明 PNG；适合矢量化时可用 SVG 路径并修改填色。
+- 主题字优先沿用活动物料或主视觉的字型；常规文字以思源黑体为主。特殊主题字保留透明 PNG；适合矢量化时可用 SVG 路径。
 - PNG/SVG 不冒称可逐字编辑。导入 SVG 也不自动等于原生 PPT 路径。
-- 只允许生成设计字、装饰和背景；真实项目证据必须来自原始素材。
+- 只允许生成设计字、装饰和背景；真实项目证据在图片确认前就要替回原始素材。
+- 指定局部修改时保留其余画面，按用户选定底稿修订。
+- 合入已有案例集时保留原页面和可编辑图层，检查分类、页序、母版继承与新增页的实际渲染。
 
 ## 没有参考图也能工作吗？
 
@@ -70,7 +72,7 @@ $caseboard-ppt
 
 内置两层参考：[14 类主体卡](skills/caseboard-ppt/references/layout-library.md)识别人物、产品、载具、舞台、人群、路线等素材；[32 种构图机制](skills/caseboard-ppt/references/mechanism-library.md)比较摄影、字图、物件、动作、空间、编辑、数据与概念的画面关系。每张独立卡片均为 16:9，附适用条件、主题行为、证据组织与失败边界。14 类不是全部版式，32 种机制也不等于 32 个固定模板。
 
-先比较符合真实素材条件的方向，再检查与近期页面的主视觉重心、标题行为、证据组织、数据位置和留白是否重复。不会随机轮换卡片，也不会把 14×32 宣称为 448 种成品版式。占位图的统一配色用于阅读结构，不是成稿必须使用的风格。
+这些卡片不进入默认首稿流程；用户要求参考或初稿出现具体问题时，才按需查看。使用时检查真实素材条件，以及主视觉重心、标题行为、证据组织、数据位置和留白是否合适。不会随机轮换卡片，也不会把 14×32 宣称为 448 种成品版式。占位图的统一配色用于阅读结构，不是成稿必须使用的风格。
 
 素材同时按“画面主体＋叙事作用＋可信范围”分类，而非看到明星就套人物模板。[证据规范](skills/caseboard-ppt/references/evidence-design.md)要求每个核心数据有来源和范围，并区分数值凭据、执行佐证与氛围图片。例如人群照片展示规模感，不能自动证明精确到场人数。
 
@@ -167,6 +169,6 @@ python tools/build_release.py
 
 ## English summary
 
-A Codex-first Skill for designing award-entry Caseboards and editable project case-study presentations. Organize authentic project materials into a complete poster that communicates the idea, execution and supported results. Follow supplied award specifications, approve the image blueprint, then reconstruct individual PowerPoint layers. Body text and metrics remain native text; custom lettering may remain transparent PNG or genuine SVG paths with explicit editing limits. Install the entire `skills/caseboard-ppt` folder and invoke `$caseboard-ppt` in Codex. Claude and WorkBuddy installation guidance is also included, but those clients have not been end-to-end tested. No proprietary runtime, commercial caseboard atlas, customer asset or font is bundled.
+A Codex-first Skill for designing award-entry Caseboards and editable project case-study presentations. Organize authentic project materials into a complete Caseboard that communicates the idea, execution and supported results. Follow supplied award specifications, approve the image blueprint, then reconstruct individual PowerPoint layers. Body text and metrics remain native text; custom lettering may remain transparent PNG or genuine SVG paths with explicit editing limits. Install the entire `skills/caseboard-ppt` folder and invoke `$caseboard-ppt` in Codex. Claude and WorkBuddy installation guidance is also included, but those clients have not been end-to-end tested. No proprietary runtime, commercial caseboard atlas, customer asset or font is bundled.
 
 Installation references: [Codex skill installer](https://github.com/openai/skills/tree/main/skills/.system/skill-installer), [Agent Skills](https://agentskills.io/specification), [Claude Code](https://code.claude.com/docs/en/skills), [Claude ZIP upload](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills), [WorkBuddy](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market). Codex instructions checked against the locally available skill installer; other references checked 2026-11-30.

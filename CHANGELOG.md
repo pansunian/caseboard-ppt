@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.4
+
+- Define the image output as a Caseboard explaining idea, execution and evidenced results; default to landscape 16:9 with other ratios selectable before design.
+- Prefer lettering from original project artwork; use Source Han Sans for regular text unless the client specifies otherwise.
+- Lock the selected base image and affected region for local revisions; check that unrelated content remains unchanged.
+- Require authentic photo/logo replacement before image approval, with a corrected preview when replacement changes the composition.
+- Add a focused insertion workflow for existing collections: identify the intended file, keep an internal recovery copy, preserve original pages and editable objects, check inherited styles and render the inserted page.
+- Includes previously local 0.5.2–0.5.3 guidance. Reconstruction scripts are unchanged.
+
 ## 0.5.1
 
 - Make AI image design and user confirmation the default workflow before editable PPT reconstruction. A generic request to make a PPT is not approval of an unseen image.

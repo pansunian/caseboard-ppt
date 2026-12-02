@@ -1,18 +1,18 @@
 ---
 name: caseboard-ppt
-description: "Design award-entry Caseboards and editable project case-study presentations from authentic photos, logos, theme copy and verified data. Follow supplied award or slide specifications, use the agent’s image-generation/editing capability to design a complete preview first, wait for the user to confirm that image, then reconstruct the approved design as a layered editable PPTX. Use for 奖项评选案例板、参赛 Caseboard、项目案例PPT、单页案例整合 and preview revisions. Not a general report-deck or text-extraction workflow."
+description: "Design award-entry Caseboards and editable project case-study presentations from authentic photos, logos, theme copy and verified data. Follow supplied award or slide specifications, use the agent’s image-generation/editing capability to design a complete Caseboard preview explaining the idea, execution and evidenced results first, wait for the user to confirm that image, then reconstruct the approved design as a layered editable PPTX. Use for 奖项评选案例板、参赛 Caseboard、项目案例PPT、单页案例整合 and preview revisions. Not a general report-deck or text-extraction workflow."
 license: MIT
 metadata:
-  version: "0.5.1"
+  version: "0.5.4"
 ---
 
 # Caseboard PPT
 
-帮助用户设计用于奖项评选的 Caseboard 案例板，也支持制作可编辑的项目案例 PPT。把真实照片、主题文字、Logo、图标、项目简介和核实的数据，组织成讲清创意、执行与成果的完整海报，再按 PowerPoint 对象逻辑重构为可编辑 PPT。
+帮助用户设计用于奖项评选的 Caseboard 案例板，也支持制作可编辑的项目案例 PPT。把真实照片、主题文字、Logo、图标、项目简介和核实的数据，组织成讲清创意、执行与成果的完整 Caseboard 案例板，再按 PowerPoint 对象逻辑重构为可编辑 PPT。
 
-**核心顺序：核对素材 → AI 图片能力设计整页预览 → 用户回复确认图片 → 锁定设计蓝本 → 独立图层重构 → 保存后的 PPT 对照验收。**
+**核心顺序：核对素材 → AI 图片能力设计整页 Caseboard 预览 → 用户回复确认图片 → 锁定设计蓝本 → 独立图层重构 → 保存后的 PPT 对照验收。**
 
-先以平面设计师的判断解决构图，不因 PPT 易实现而降低设计。图片稿是制作规格，不是最终 PPT 的唯一背景对象。本 Skill 自包含，不要求安装另一个 Skill；具体软件能力由运行环境提供。
+输出目标是能独立讲清项目的 Caseboard 案例板设计稿；海报感是视觉表达要求，不能替代创意、执行亮点与成果信息。先以平面设计师的判断解决构图，不因 PPT 易实现而降低设计。图片稿是制作规格，不是最终 PPT 的唯一背景对象。本 Skill 自包含，不要求安装另一个 Skill；具体软件能力由运行环境提供。
 
 ## 必须保持的原则
 
@@ -25,9 +25,9 @@ metadata:
 
 ## 1. 确认输入和能力
 
-先读取文件和已有上下文，避免重新询问已知信息。确认比例（默认 16:9）、页数、必须保留内容、所需编辑范围和审批方式。用于奖项评选时，优先遵循用户提供的参赛尺寸、比例、必填内容与交付格式；不把普通项目案例 PPT 的默认规格套到所有奖项。
+先读取文件和已有上下文，避免重新询问已知信息。确认页数、必须保留内容、所需编辑范围和审批方式。画布默认横版 16:9；尚未指定比例时，在设计前提供一次「横版 16:9（默认）／横版 16:10／自定义比例或奖项尺寸」的选择，并等待回复；用户已指定、已有会话约定或明确接受默认时直接沿用，不重复询问。16:9 是本 Skill 的默认值，不是行业统一标准。图片设计稿与最终 PPT 使用同一比例，不能转换时拉伸或通过裁切改比。用于奖项评选时，优先遵循用户提供的参赛尺寸、比例、必填内容与交付格式；不把普通项目案例 PPT 的默认规格套到所有奖项。
 
-字体优先遵从客户品牌规范；未指定时默认思源黑体，客户要求宋体风格时优先思源宋体。主题设计字可独立处理，详见 [字体选择](references/art-direction.md#字体选择)。
+字体优先遵从客户品牌规范。设计 Caseboard 主题字前，先查看原始照片、活动物料或主视觉中的主题字型，优先沿用其字形与组合关系；可用原始字稿时直接复用，缺少可用字稿时参照原字型设计，不能未经查看就另造一套字型。常规标题、正文、图注、数据和说明默认以思源黑体为主；客户要求宋体风格时优先思源宋体。具体优先级与缺少原主题字时的处理见 [字体选择](references/art-direction.md#字体选择)。
 
 读取 [平台与制作能力](references/platforms.md)。判断环境能否读取/查看图片、合成预览、制作 PPTX、渲染保存后的 PPT。缺一项时先完成可做的阶段，准确说明缺项；不冒称完成验收，不默认调用付费服务。
 
@@ -35,7 +35,7 @@ metadata:
 
 ## 2. 从项目与真实素材形成设计简报
 
-先读取用户的审美要求、已确认设计和已否决方向，明确本页要证明什么、必须保留哪些真实画面、主题文字与品牌规范、数据由什么支持。阅读 [主题—数据—证据](references/evidence-design.md) 核对事实与证明关系；素材清单是内容约束，不预设照片框、左右分栏或卡片数量。
+先读取用户的审美要求、已确认设计和已否决方向，明确本页要证明什么、必须保留哪些真实画面、主题文字与品牌规范、数据由什么支持。阅读 [Caseboard 叙事与主题—数据—证据](references/evidence-design.md) 核对核心创意、执行亮点、事实与证明关系；素材清单是内容约束，不预设照片框、左右分栏或卡片数量。
 
 默认不读取构图库、结构总览、14 类主体卡或 32 种机制卡，不要求选择类型编号、机制编号、备选方案或记录排除理由。直接依据项目简报、原图特点和用户审美要求，让 AI 图片能力设计完整画面。不要先安排“大标题区、主图区、证据栏”，再让图片模型填空；也不要仅用图片模型补背景或装饰，主体排版仍沿用预先搭好的普通 PPT。
 
@@ -47,11 +47,11 @@ metadata:
 
 多页可保持品牌气质和信息层级一致，但不强制相同框架，也不为变化而改变已合适的设计。记录按 [稳定制作与复现](references/reproducible-workflow.md) 执行，重点保存素材身份、用户确认版本和转换参数，不增加选模板流程。
 
-## 3. 先完成海报图片
+## 3. 先完成 Caseboard 设计稿
 
-读取 [海报设计流程](references/poster-workflow.md)。按目标比例，完成包含实际照片、原始 Logo、准确文字、数据和图注的整页 PNG/JPG 预览；不能只提交背景、空框或生图字稿作为整页效果。
+读取 [Caseboard 图片设计流程](references/poster-workflow.md)。按目标比例，完成包含实际照片、原始 Logo、准确文字、数据和图注的整页 PNG/JPG 预览；不能只提交背景、空框或生图字稿作为整页效果。
 
-默认先调用智能体实际可用的图像生成/编辑能力，设计整页宣传图的构图、主题字、色彩与视觉关系；不能先用 PPT 代码摆框，再把截图当作 AI 设计稿。将真实素材作为参考并按原始文件合成证据照片、Logo、截图和准确文案，防止生成模型改写内容。若 AI 预览改动了证据，先替回原图并修正预览，再交用户确认。
+默认先调用智能体实际可用的图像生成/编辑能力，设计整页 Caseboard 的构图、主题字、色彩与视觉关系，同时表达本案核心创意、执行亮点和有依据的成果；不能先用 PPT 代码摆框，再把截图当作 AI 设计稿。将真实素材作为参考并按原始文件合成证据照片、Logo、截图和准确文案，防止生成模型改写内容。若 AI 预览改动了证据，先替回原图并修正预览，再交用户确认；不能把原图替换推迟到 PPT 阶段。
 
 图片能力不可用时，明确说明并请求用户选择提供设计图或改用现有素材合成；不能静默跳到 PPT 制作。用户明确指定不用 AI 图片设计时遵从其要求，仍先确认完整图片稿。
 
@@ -59,13 +59,13 @@ metadata:
 
 ## 4. 锁定蓝本
 
-先通过 [海报构图检查](references/poster-workflow.md#海报构图检查)，再检查技术参数。输出 PNG、对象可编辑、文字未溢出不等于海报设计合格；构图被用户否决时回到图片设计阶段，不能自行批准后直接重构。
+先通过 [Caseboard 叙事与构图检查](references/poster-workflow.md#caseboard-叙事与构图检查)，再检查技术参数。输出 PNG、对象可编辑、文字未溢出不等于 Caseboard 设计合格；构图被用户否决时回到图片设计阶段，不能自行批准后直接重构。
 
 默认必须展示完整图片预览并等待用户回复确认后，才进入可编辑 PPT 制作。用户对展示版本回复“按这一版做 PPT”“第二张可以”等可视为该版本确认，不重复询问。用户要求改图时先改图片、再次展示，待确认后转换；沉默、时间经过、“开始做”“帮我做可编辑 PPT”或泛称“自主完成”不自动等于确认尚未展示的图片稿。只有用户明确表示跳过图片确认、允许直接制作时才可豁免此节点，并记录原话。已确认稿的局部字词、数据或 Logo 修正按明确指令执行，不重新选择构图；更换主图、主体裁切或整体构图需更新图片稿并确认。
 
 自主选择设计方向不等于获准跳过已有的图片稿确认约定。沿用当前会话已确定的审批方式；不能仅凭一句“制作可编辑 PPT”自行撤销用户此前要求的确认节点。
 
-保存活动蓝本、批准/授权依据和图层计划，参见 [图层与主题字规范](references/layering.md)。记录坐标单位、裁切、层级、文字内容、字体和编辑类型；旧稿不得混入重构输入。
+保存活动蓝本、批准/授权依据和图层计划，参见 [图层与主题字规范](references/layering.md)。记录坐标单位、裁切、层级、文字内容、字体和编辑类型；旧稿不得混入重构输入。只改局部时锁定修改范围，并检查范围外的画面未变，具体见 [局部修改与版本锁定](references/poster-workflow.md#局部修改与版本锁定)。
 
 基础构建器使用 [蓝本锁定脚本](scripts/plan_lock.py) 将蓝本、计划和源素材绑定；必选内容由独立清单核对。其他工具保留同等的版本对应关系。输入变化后先核对变更再更新锁，不能自动绕过检查；测试授权不得写成用户已批准最终设计。
 
@@ -73,7 +73,7 @@ metadata:
 
 按蓝本位置、比例、裁切、层级、字体、透明度和间距重构。复用原始证据，不从生成稿中截取 AI 模拟的 Logo 或照片。
 
-不得把完整海报当背景，再覆盖少量文字冒充可编辑。独立全幅照片或纯背景纹理可以保留为图片；正文和数据必须独立。
+不得把完整 Caseboard 案例板当背景，再覆盖少量文字冒充可编辑。独立全幅照片或纯背景纹理可以保留为图片；正文和数据必须独立。
 
 环境已有适用制作工具时使用该工具。需要公开工具路线时，参见 [平台与制作能力](references/platforms.md)；包内 [基础图层构建脚本](scripts/build_pptx.py) 支持原生文本、矩形、线条和独立位图，可作为简单案例的实现入口，复杂效果不应为了迁就脚本而改版。
 

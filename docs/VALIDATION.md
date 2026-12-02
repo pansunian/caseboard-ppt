@@ -1,4 +1,12 @@
-# Validation status — 0.5.1
+# Validation status — 0.5.4
+
+## 0.5.4 checks — 2026-12-02
+
+- Reviewed local-revision scenarios: a user-selected earlier image remains the base; only the requested region changes; replacing generated evidence with originals happens before approval; a material composition change requires showing the corrected preview.
+- Reviewed collection-insertion scope: identify the final file using delivery history and contents, retain an internal recovery copy, preserve existing pages and editable layers, verify inherited styles and the inserted page after saving. No private path or customer-specific layout is imposed on other users.
+- Skill-creator format validation and repository metadata/link/privacy validation passed. Existing helper regression suite: 24/24 passed. Version 0.5.4 installation ZIP built successfully; private references and client material excluded.
+- A local real-case insertion preserved 91 existing slide XML parts, retained a single master, and visually checked the inserted layered page rendered from the resulting 92-page file. This is a scoped insertion check, not a fresh visual review of all 92 pages or PowerPoint UI editing test.
+- Documentation and discovery metadata changed; reconstruction code and reference artwork are unchanged. These checks do not establish cross-model aesthetics or Claude/WorkBuddy end-to-end compatibility.
 
 ## 0.5.1 checks — 2026-12-01
 
