@@ -1,6 +1,6 @@
 # caseboard-ppt
 
-**帮助大家设计用于奖项评选的 Caseboard 案例板，也能将项目案例制作成可编辑 PPT。**
+**从真实项目素材到评奖案例板，再到可编辑的 PowerPoint。**
 
 用项目照片、品牌素材、主题文字和成果数据，设计一张能讲清创意、执行与效果的案例板。先用智能体的 AI 图片能力设计整页预览，等待用户回复确认该图片，再忠实重构成文字可修改、图片可替换的 PPT。
 
@@ -9,13 +9,24 @@
 
 有指定的参赛尺寸、比例和内容要求时，以评选要求为准；常规画布默认横版 16:9，设计前可选择 16:10 或自定义比例。已有尺寸约定时直接沿用。
 
-本项目在 **Codex** 中开发、使用并持续改进，Codex 是主要使用环境。同时提供 Claude 和 WorkBuddy 的安装说明，这两个客户端尚未完成端到端实测。
+## v0.6.1 更新
 
-这是独立的 Agent Skill，不依赖其他 Skill 或指定品牌的生图 API；文件读取、图片设计、代码执行和 PPT 渲染能力由宿主环境提供。当前版本 **0.5.4**，采用 MIT 开源许可。
+- **没有参考图也能开始。** [8 组文字风格描述](skills/caseboard-ppt/references/visual-language.md) 讲解如何根据现场光线、人物动作、标题字形与信息密度构图，附两种校园音乐场景的示例。
+- **跨平台沿用同一份设计稿。** [图片设计流程](skills/caseboard-ppt/references/image-design.md) 说明如何处理多图参考、单图参考、仅文生图及无生图能力四种情况。交接时保留原件和已确认版本。
+- **送审前检查文件。** 新增离线脚本 `check_preview.py`，可检查画布比例、指定像素尺寸和透明 PNG。设计仍需看图验收。
+
+这是独立的 Agent Skill，不依赖其他 Skill 或指定品牌的生图 API；文件读取、图片设计、代码执行和 PPT 渲染能力由宿主环境提供。当前版本 **0.6.1**，采用 MIT 开源许可。
 
 **[下载安装包 caseboard-ppt.zip](https://github.com/pansunian/caseboard-ppt/releases/latest/download/caseboard-ppt.zip)** · [版本说明](https://github.com/pansunian/caseboard-ppt/releases) · [MIT License](LICENSE)
 
-Codex 用户可按下方步骤直接从 GitHub 安装。手动安装或在其他平台上传时使用上面的技能 ZIP；GitHub 的 **Code → Download ZIP** 下载的是整个源码仓库。
+| 平台 | 安装入口 |
+|---|---|
+| [Codex](#codex-快速开始) | 用 skill-installer 安装仓库内的技能目录，或解压技能 ZIP |
+| [Google Antigravity](#google-antigravity) | 解压到个人或项目技能目录 |
+| [WorkBuddy](#workbuddy) | 在技能管理界面上传技能 ZIP 并启用 |
+| [Claude Code](#claude-code) / [Claude](#claude-技能界面) | 复制完整目录或上传技能 ZIP |
+
+手动安装请使用 Release 附件。GitHub 的 **Code → Download ZIP** 下载的是整个源码仓库。各平台的工具权限和模型由当前会话决定，实际验证范围见 [验证记录](docs/VALIDATION.md)。
 
 ## Codex 快速开始
 
@@ -66,7 +77,9 @@ $caseboard-ppt
 
 ## 没有参考图也能工作吗？
 
-可以。包内包含独立的构图决策规则和原创结构示意，支持摄影、主题字、装置动作、编辑式证据、路径、中心概念等机制。它们指导主次与阅读关系，不规定每页套同一坐标模板。
+可以。缺少视觉参考时，技能会先看项目素材，再用 [八组文字描述和校园音乐示例](skills/caseboard-ppt/references/visual-language.md) 指导首稿。比如同样是校园音乐活动，有舞台全景时可以把主题字放在灯束间的暗场，只有几张竖照时则从一次真实的参与动作展开，串起报名、到场和反馈。文字描述传达用光、字形、层次与证据安排，不能保证复现某张参考图。
+
+包内还包含独立的构图决策规则和原创结构示意，支持摄影、主题字、装置动作、编辑式证据、路径、中心概念等机制。它们指导主次与阅读关系，不规定每页套同一坐标模板。
 
 ![构图机制节选；非真实案例与固定模板](skills/caseboard-ppt/assets/mechanism-library/selected-preview.svg)
 
@@ -80,11 +93,38 @@ $caseboard-ppt
 
 字体默认优先思源黑体；客户要求宋体风格时优先思源宋体，客户品牌规范优先。主题艺术字保留独立设计空间，安装与渲染时需核实实际可用字体。详见 [字体选择](skills/caseboard-ppt/references/art-direction.md#字体选择)。
 
-公开包不包含第三方商业案例图集、客户照片、品牌 Logo 或商业字体。私人参考可留在用户自己的目录，按任务授权提供；也可在已安装技能下配置可选的 `local-references/index.md`。该目录不属于公共发行包，更新安装前单独备份，不要提交进公开仓库。
+## 怎样使用自己的案例参考库
+
+参考资料可选。建议把参考库放在技能目录和公开仓库之外，升级时可以继续使用同一份原件。无需上传全部资料，也不需要创建公共图床。
+
+| 使用场景 | 建议提供的资料 |
+|---|---|
+| 单次项目 | 附 1–3 张有权使用的 JPG 或 PNG，逐张说明想借鉴的地方。把风格参考与本项目原始素材分开标注 |
+| 大量案例 | 本地保留原始 PDF 和图片。另建 UTF-8 编码的 CSV 索引，列出相对文件名、页码、页内位置、标签和借鉴点。每次先检索索引，再打开候选页 |
+| 换设备或智能体 | 将选中的预览图与一份简短说明放进独立 ZIP。客户端不支持解压时，直接附图片和说明。多案例同页时先确认整页都允许提供 |
+| 仅限本地的客户项目 | 仅在允许的环境里查看。外部工具只接收获准的文字描述，客户名、原图和真实数据留在本地合成 |
+
+下面是一份可复制的索引示例。页码从 1 开始，文件路径相对索引所在目录。
+
+```csv
+id,file,page,position,tags,borrow,avoid
+R001,previews/R001.jpg,1,整页,运动摄影,沿跑道弧线引导阅读,不沿用品牌与数字
+R002,collections/events.pdf,6,中,现场互动,借鉴手部动作与题字的位置关系,不复用人物和文案
+```
+
+给智能体的示例指令
+
+> 请先读我提供的索引，从中找 2 张适合现场互动项目的参考，实际打开对应画面。仅借鉴主题字和人物动作的关系。案例中的照片、Logo 与数字全部使用本项目原件。若看不到参考文件，请说明，并按内置文字风格继续。
+
+也可以在已安装的技能目录下创建 `local-references/index.md` 作为本地入口，在任务中明确指向它。公开包不含私人图库、客户照片、品牌 Logo 或商业字体。授权读取本地文件不代表允许上传到其他服务。原件、索引和精选包都应留在公开提交和 Release 之外。
 
 ## 其他平台安装
 
-Claude 和 WorkBuddy 的安装方式如下；目前属于文档适配，尚未完成客户端端到端实测。安装的是 **skills/caseboard-ppt/** 整个文件夹，不是仅复制 SKILL.md，也不是直接上传包含本 README 的整个仓库 ZIP。
+安装完整的 **skills/caseboard-ppt/** 文件夹或单目录技能 ZIP。下列说明覆盖安装和能力选择，仍需在实际客户端完成整页生图到 PPT 的验证。
+
+### Google Antigravity
+
+按 [Antigravity 技能文档](https://antigravity.google/docs/skills/)，将技能 ZIP 内的 `caseboard-ppt` 文件夹解压到个人目录 `~/.gemini/config/skills/` 或项目的 `.agents/skills/`。选一处即可，确保 `caseboard-ppt/SKILL.md` 没有多套一层。新开任务，明确要求使用 caseboard-ppt，引用已授权的工作区素材。参见 [内置图片工具说明](https://antigravity.google/blog/nano-banana-3/)。
 
 ### Claude Code
 
@@ -118,6 +158,16 @@ caseboard-ppt.zip
 
 官方文档支持本地包上传；本仓库不承诺任意 GitHub URL 都能在所有版本中一句话安装。市场发布是另外的步骤。
 
+## 在不同平台复用设计
+
+执行 [图片设计与验收](skills/caseboard-ppt/references/image-design.md) 时，使用当前账户能调用的工具。可带参考图就逐张标注用途。仅能文生图时，用不含敏感信息的简报研究构图，再本地合入原始照片、Logo 和准确文字。缺少生图工具时，先明确替代方式。交接已确认稿时一并提供原件、图层与确认记录，避免重新生成导致构图漂移。
+
+跨平台首次试用可以给三个智能体同一份授权素材和下面的要求，分别检查实际结果。
+
+> 使用 caseboard-ppt，将附件中的主图、两张执行照片、Logo 和核实数据设计为一页 16:10 的案例板。沿用原主题字，主图四角品牌必须完整，不能重绘现场。给出 1920×1200 的完整预览，说明实际用到的图片工具与原件核对结果，等我确认。
+
+验收时先看整页能否讲清项目，再放大核对中文、数字、原图和品牌。随后可测试“仅替换标题，其他区域保持不变”。模型名称未披露时如实记录，不要求不同平台首次出图完全相同。
+
 ## 使用示例
 
 > 使用 caseboard-ppt，把这两页活动案例合成一页。保留原始照片、Logo 和数据，先做 16:9 整页图片稿，我确认后再制作可编辑 PPT。
@@ -130,6 +180,7 @@ caseboard-ppt.zip
 
 方法本身不依赖 Python。包内辅助脚本仅在宿主支持执行时使用：
 
+- `check_preview.py` 只读检查图片比例、精确像素和透明层。技术检查通过后仍需看图。
 - `pptx_inventory.py`：Python 3.10+ 标准库，清点 PPTX 文字、媒体、对象和备注，支持原始媒体提取；不是视觉渲染器。
 - `build_pptx.py`：Python 3.10+、python-pptx、Pillow，按已经设计好的图层计划生成一页原生文本/形状与独立位图。不会自动设计、生成 SVG 或渲染 PPT。
 - `plan_lock.py`：锁定蓝本、计划和素材哈希，并核对独立的必选文字/图片清单；0.3.0 起基础构建器要求有效锁文件。
@@ -169,6 +220,6 @@ python tools/build_release.py
 
 ## English summary
 
-A Codex-first Skill for designing award-entry Caseboards and editable project case-study presentations. Organize authentic project materials into a complete Caseboard that communicates the idea, execution and supported results. Follow supplied award specifications, approve the image blueprint, then reconstruct individual PowerPoint layers. Body text and metrics remain native text; custom lettering may remain transparent PNG or genuine SVG paths with explicit editing limits. Install the entire `skills/caseboard-ppt` folder and invoke `$caseboard-ppt` in Codex. Claude and WorkBuddy installation guidance is also included, but those clients have not been end-to-end tested. No proprietary runtime, commercial caseboard atlas, customer asset or font is bundled.
+A Codex-first Skill for designing award-entry Caseboards and editable project case-study presentations. Organize authentic project materials into a complete Caseboard that communicates the idea, execution and supported results. Follow supplied award specifications, approve the image blueprint, then reconstruct individual PowerPoint layers. Body text and metrics remain native text; custom lettering may remain transparent PNG or genuine SVG paths with explicit editing limits. Install the entire `skills/caseboard-ppt` folder and invoke `$caseboard-ppt` in Codex. Google Antigravity, Claude and WorkBuddy installation guidance is also included, but those clients have not been end-to-end tested. No proprietary runtime, commercial caseboard atlas, customer asset or font is bundled.
 
-Installation references: [Codex skill installer](https://github.com/openai/skills/tree/main/skills/.system/skill-installer), [Agent Skills](https://agentskills.io/specification), [Claude Code](https://code.claude.com/docs/en/skills), [Claude ZIP upload](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills), [WorkBuddy](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market). Codex instructions checked against the locally available skill installer; other references checked 2026-11-30.
+Installation references: [Codex skill installer](https://github.com/openai/skills/tree/main/skills/.system/skill-installer), [Agent Skills](https://agentskills.io/specification), [Claude Code](https://code.claude.com/docs/en/skills), [Claude ZIP upload](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills), [WorkBuddy](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market). See the platform guide for image capabilities and the validation log for test scope.

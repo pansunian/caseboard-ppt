@@ -7,21 +7,24 @@
 | 能力 | 可用实现举例 | 缺少时的处理 |
 |---|---|---|
 | 文件/图片读取 | 宿主附件、文件工具、图像查看器 | 先定位当前可访问素材；必要时请用户提供文件 |
-| 整页 Caseboard 设计 | 优先使用智能体的图像生成/编辑能力设计整页，再用原始素材合成真实证据 | 说明图片能力缺失，请用户选择提供设计图或使用素材合成；不静默跳过图片阶段 |
+| 整页 Caseboard 设计 | 优先使用智能体的图像生成/编辑能力设计整页，再用原始素材合成真实证据 | 有已确认稿时按稿重构。新设计缺少生图能力时说明限制，按约定或请用户选择提供设计图或使用素材合成 |
 | 分层 PPT | 宿主演示文稿工具、python-pptx、PptxGenJS | 完成蓝本与图层记录并说明制作能力缺失 |
 | 保存后渲染 | PowerPoint、LibreOffice 或宿主真实 PPTX 渲染器 | 可做结构检查，但不得宣称视觉验收通过 |
 | 主题字矢量化 | 可用矢量编辑器、合法字体轮廓化/描摹工具 | 保留透明 PNG，不伪装 SVG |
 
 只有在任务和授权允许时安装依赖；不能要求用户将密钥写入聊天、Skill 文件或仓库。图片上传外部服务前遵从该任务的数据限制，不将用户案例上传到公共站点作临时托管。
 
-## Codex 为主，兼顾其他平台
+## 三个主要宿主
 
-- Codex：本 Skill 的主要开发与使用环境。安装后通过 `$caseboard-ppt` 调用；`agents/openai.yaml` 提供发现与 UI 元数据。使用当前会话实际提供的文件、图片、执行和演示文稿能力；若宿主规定某套实现，应遵守。
-- Claude Code：使用其实际可用的文件、图像查看与执行能力。技能目录中所有相对路径均以本 Skill 根目录为基准；不要假设工作目录就是技能目录。
-- Claude 技能界面：按该会话暴露的工具工作。能导入 ZIP 不代表能安装系统软件或调用任意生图 API。
-- WorkBuddy：通过技能包载入后先确认文件与执行工具。桌面版、云环境或移动端的文件与程序能力可能不同；不要使用 Codex 专用工具名称作为必须步骤。
+技能相对路径均从本包的 SKILL.md 所在目录解析。只读当前宿主一行，再按 [跨平台图片设计与验收](image-design.md) 执行。表中的产品名称仅用于定位功能，当前任务实际可用的能力和授权优先。
 
-Claude 与 WorkBuddy 目前提供安装和能力适配说明，尚未完成客户端端到端实测。Codex 专用工具不是其他平台的运行依赖。
+| 宿主 | 如何开始 | 图片阶段的关键操作 |
+|---|---|---|
+| Codex | 用 `$caseboard-ppt` 调用。遵守当前环境对图片与演示文稿工具的要求 | 优先用会话内置的图片生成或编辑工具。按工具要求实际传入已查看的参考文件或对话图片。核对返回的原图，区分生成概念与合成送审稿。不要自动改调外部 API |
+| Google Antigravity | 在已加载技能的工作区明确要求使用 `caseboard-ppt`。个人目录为 `~/.gemini/config/skills/caseboard-ppt/`，项目目录为 `.agents/skills/caseboard-ppt/`，选一处即可 | 优先检查内置图片生成能力。Google 介绍过由图片子智能体调用 Nano Banana 系列，具体版本和权限以本次会话为准。引用工作区的指定原图并说明各自角色，读取生成的实际文件。多轮修订要对照指定底稿，检查主体漂移和透明通道 |
+| WorkBuddy | 在技能中上传并启用技能 ZIP，或使用已安装的同名技能。任务需能访问附件或授权文件夹 | 分别确认文生图、图生图和原文件访问。优先选能带参考图的路径。若结果在对话或画布展示，取得原图后再核对尺寸、中文和品牌。只有文生图时改走构图研究与原件合成。不要套用其他产品的切换模型命令 |
+
+Claude Code 和 Claude 技能界面也可按实际能力执行。能读取图片或导入技能包，并不保证能生图、运行脚本或重新渲染 PPT。各宿主的安装与能力说明均不代表本版已通过其客户端端到端验证。
 
 ## 公开的基础制作路线
 
@@ -52,13 +55,19 @@ SVG 基线与 PPT 文本框顶部不是同一坐标，需在首次渲染后校�
 
 ## 工具范围
 
+- `scripts/check_preview.py` 用 Pillow 只读检查送审图比例、指定尺寸和透明图层。不会发起生图请求。
+
 - `scripts/pptx_inventory.py`：Python 标准库；读取 PPTX 包、提取原始媒体、列出正文/对象/图片关系和备注项。不是完整 OOXML 解析器、不是渲染器，不计算组变换后的全局坐标，不保证覆盖图表、SmartArt 或背景中的全部视觉对象。
 - `scripts/build_pptx.py`：需要 requirements.txt 中的 python-pptx/Pillow；构建一页基础对象，不导入复杂旧页，不替代图像设计或视觉验收。
 - `scripts/plan_lock.py`：绑定蓝本、图层计划、图片和可选内容清单；防止重构误用旧稿或漏掉指定内容，不验证授权真实性。
 - `scripts/verify_pptx.py`：对保存后的单页基础输出检查对象、文字、图片字节/裁切和备注；不判断美观、不替代真实渲染。
 - `scripts/compare_renders.py`：以 Pillow 生成并排、叠图、差异图与诊断数值，不以数值自动认定视觉通过。
 
-## 官方资料（发布前核对：2026-11-30）
+## 官方资料
+
+- [Codex 技能](https://developers.openai.com/codex/skills/)
+- [Antigravity 技能目录](https://antigravity.google/docs/skills/) · [内置图片生成](https://antigravity.google/blog/nano-banana-3/)
+- [WorkBuddy 图片结果](https://www.codebuddy.cn/docs/workbuddy/Results) · [附件和文件访问](https://www.codebuddy.cn/docs/workbuddy/Conversation)
 
 - [Claude Code Skills](https://code.claude.com/docs/en/skills)
 - [Claude 自定义技能](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills)

@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.6.1
+
+- Provide eight text-only art direction examples and two treatments of the same brief for first drafts without reference images.
+- Separate the internal brief from the authorized prompt sent to an image tool.
+
+## 0.6.0
+
+- Add Codex, Google Antigravity and WorkBuddy image workflows with shared evidence, readability and approval checks.
+- Adapt the brief to multi-image, single-image, text-only generation and unavailable generation. Preserve approved artwork across handoffs.
+- Add an optional offline preview check for canvas dimensions, orientation and PNG transparency.
+
 ## 0.5.4
 
 - Define the image output as a Caseboard explaining idea, execution and evidenced results; default to landscape 16:9 with other ratios selectable before design.

@@ -1,4 +1,16 @@
-# Validation status — 0.5.4
+# Validation status — 0.6.1
+
+## 0.6.1 checks — 2026-12-28
+
+- The public package contains standalone art direction prose, no customer gallery or gallery index. The first-draft route needs project inputs but no private reference directory.
+- Independent scenario review of 0.6.0 identified a confidentiality ambiguity. The image workflow now explicitly limits outgoing prompts to authorized information, including titles and metrics.
+- The same 31 local helper tests and both package validators pass. Text-based design guidance does not establish visual equivalence between different models.
+
+## 0.6.0 checks — 2026-12-28
+
+- Added capability selection and image review instructions for Codex, Google Antigravity and WorkBuddy. Reviewed scenarios involving private assets with text-to-image only, an approved cross-platform handoff without a generation quota, and unrelated edits during a title revision.
+- The Python 3.12 test suite passed locally (31 tests, including 7 new preview checks). Checked CLI outcomes for valid dimensions, conflicting dimensions and invalid ratio syntax. Both package validators passed and the ZIP was checked after extraction.
+- The helper only reads image properties. Neither native image generation nor complete client workflows were benchmarked. Art direction, original media fidelity and final PPT rendering require visual review in the intended environment. Historical validation below applies to the versions indicated.
 
 ## 0.5.4 checks — 2026-12-02
 
