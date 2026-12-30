@@ -8,6 +8,7 @@ from plan_lock import verify, local
 
 
 def audit(plan_path, output):
+    from build_pptx import text_parts, gradient_xml, rect_alpha
     from PIL import Image
     from pptx import Presentation
     from pptx.enum.shapes import MSO_SHAPE_TYPE, MSO_SHAPE
@@ -39,7 +40,15 @@ def audit(plan_path, output):
         if x<0 or y<0 or x+w>cw+.01 or y+h>ch+.01:
             warnings.append(ident+': off-canvas geometry; inspect intended bleed/rotation')
         near(shape.rotation,layer.get('rotation',0)%360,ident+': rotation changed',.001)
-        if any(node.tag.split('}')[-1].startswith('alpha') for node in shape._element.iter()
+        fill_alpha = None
+        if typ == 'rect':
+            color_node = shape._element.find(qn('p:spPr')+'/'+qn('a:solidFill')+'/'+qn('a:srgbClr'))
+            fill_alpha = color_node.find(qn('a:alpha')) if color_node is not None else None
+            value = fill_alpha.get('val') if fill_alpha is not None else '100000'
+            if value != str(rect_alpha(layer)):
+                errors.append(ident+': fill opacity changed')
+        if any(node is not fill_alpha and node.tag.split('}')[-1].startswith('alpha')
+               and not (typ=='gradient' and any(a.tag==qn('a:gradFill') for a in node.iterancestors())) for node in shape._element.iter()
                if node.tag.startswith('{http://schemas.openxmlformats.org/drawingml/2006/main}')):
             errors.append(ident+': unexpected transparency transform')
         if any(len(node) for node in shape._element.iter(qn('a:effectLst'))):
@@ -87,20 +96,35 @@ def audit(plan_path, output):
                     expected=layer['line_spacing_px']/cw*sw*72
                     if not hasattr(spacing,'pt') or abs(spacing.pt-expected)>.02:
                         errors.append(ident+': line spacing changed')
-                for run in paragraph.runs:
+                parts = text_parts(layer,paragraph.text)
+                if len(parts)!=len(paragraph.runs):
+                    errors.append(ident+': text run count changed')
+                for run, part in zip(paragraph.runs,parts):
+                    if 'runs' in layer and run.text!=part['text']:
+                        errors.append(ident+': run boundary changed')
                     f=run.font
-                    if f.name!=layer['font']:errors.append(ident+': font changed')
+                    if f.name!=part['font']:errors.append(ident+': font changed')
                     rpr=run._r.find(qn('a:rPr'))
                     for tag in ('a:ea','a:cs'):
                         script_font=rpr.find(qn(tag)) if rpr is not None else None
-                        if script_font is None or script_font.get('typeface')!=layer['font']:
+                        if script_font is None or script_font.get('typeface')!=part['font']:
                             errors.append(ident+': script font missing/changed')
-                    if f.size is None or abs(f.size.pt-layer['font_px']/cw*sw*72)>.02:
+                    if f.size is None or abs(f.size.pt-part['font_px']/cw*sw*72)>.02:
                         errors.append(ident+': font size changed')
-                    if bool(f.bold)!=bool(layer.get('bold',False)):errors.append(ident+': weight changed')
+                    if bool(f.bold)!=bool(part.get('bold',False)):errors.append(ident+': weight changed')
                     try: color=str(f.color.rgb)
                     except (AttributeError,TypeError):color=None
-                    if color!=layer.get('color','000000').upper():errors.append(ident+': color changed')
+                    if color!=part.get('color','000000').upper():errors.append(ident+': color changed')
+        elif typ=='gradient':
+            def signature(node):
+                return (node.tag, dict(node.attrib), [signature(c) for c in node])
+            prop=shape._element.find(qn('p:spPr'))
+            grad=prop.find(qn('a:gradFill')) if prop is not None else None
+            if (grad is None or shape.shape_type!=MSO_SHAPE_TYPE.AUTO_SHAPE
+                    or shape.auto_shape_type!=MSO_SHAPE.RECTANGLE
+                    or signature(grad)!=signature(gradient_xml(layer))
+                    or prop.find(qn('a:ln')+'/'+qn('a:noFill')) is None):
+                errors.append(ident+': gradient changed')
         elif typ=='rect':
             if shape.shape_type!=MSO_SHAPE_TYPE.AUTO_SHAPE or shape.auto_shape_type!=MSO_SHAPE.RECTANGLE:
                 errors.append(ident+': rectangle geometry changed')

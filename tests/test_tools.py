@@ -26,6 +26,7 @@ i=load('pptx_inventory')
 lock=load('plan_lock')
 check=load('verify_pptx')
 comparison=load('compare_renders')
+scope=load('check_edit_scope')
 
 
 class ToolsTest(unittest.TestCase):
@@ -188,6 +189,52 @@ class ToolsTest(unittest.TestCase):
         self.planfile.write_text(json.dumps(self.plan))
         with self.assertRaises(ValueError):lock.seal(self.planfile,replace=True)
 
+    def scope_pair(self):
+        before, after = self.root/'before.png', self.root/'after.png'
+        im=Image.new('RGB',(10,10))
+        im.save(before)
+        im.putpixel((2,3),(0,1,0))
+        im.putpixel((7,8),(0,0,11))
+        im.save(after)
+        return before,after
+
+    def test_scope_outside_boundary(self):
+        r=scope.check(*self.scope_pair(),[[0,0,7,8]])
+        self.assertEqual((r['inside_changed'],r['outside_changed'],r['outside_bbox']),(1,1,(7,8,8,9)))
+        self.assertEqual(r['status'],'unexpected_change')
+
+    def test_scope_union_no_double_count(self):
+        r=scope.check(*self.scope_pair(),[[2,3,3,4],[2,3,8,9]])
+        self.assertEqual((r['inside_changed'],r['outside_changed'],r['status']),(2,0,'localized'))
+
+    def test_scope_no_change(self):
+        self.assertEqual(scope.check(*self.scope_pair(),[[1,1,9,9]],11)['status'],'no_visible_change')
+
+    def test_scope_rejects_blank_full_or_bad_boxes(self):
+        a,b=self.scope_pair()
+        for boxes in [[],[[0,0,10,10]],[[0,0,5,10],[5,0,10,10]],[[9,9,9,10]],[[0,0,11,10]],[[1,1,2.2,9]]]:
+            with self.assertRaises(ValueError):scope.check(a,b,boxes)
+
+    def test_scope_rejects_resize(self):
+        a,b=self.scope_pair()
+        Image.new('RGB',(20,20)).save(b)
+        with self.assertRaises(ValueError):scope.check(a,b,[[0,0,1,1]])
+
+    def test_tolerance_checks_every_channel_including_boundary(self):
+        a=Image.new('RGB',(3,1))
+        a.save(self.root/'source.png')
+        a.putpixel((1,0),(0,10,0))
+        a.putpixel((2,0),(0,0,11))
+        a.save(self.root/'render.png')
+        r=comparison.compare(self.root/'source.png',self.root/'render.png',self.root/'out',10)
+        self.assertAlmostEqual(r['pixels_within_tolerance_fraction'],2/3)
+        self.assertAlmostEqual(r['identical_pixels_fraction'],1/3)
+
+    def test_tolerance_must_be_valid(self):
+        for value in (-1,256,0.5,True):
+            with self.assertRaises(ValueError):
+                comparison.compare(None,None,None,value)
+
     def test_comparison_reports_even_one_channel_difference(self):
         Image.new('RGB',(200,100),(0,0,0)).save(self.root/'a.png')
         Image.new('RGB',(200,100),(0,0,1)).save(self.root/'b.png')
@@ -300,3 +347,40 @@ class ToolsTest(unittest.TestCase):
 
 
 if __name__=='__main__': unittest.main()
+
+
+class PhotoFrameTest(unittest.TestCase):
+    def sample(self, alpha=255, shift=100, wrong=False, width=100):
+        tool = load('check_photo_frames')
+        with tempfile.TemporaryDirectory() as root:
+            root = Path(root)
+            im = root/'test.png'
+            Image.new('RGBA',(20,20),(42,55,88,alpha)).save(im)
+            p = Presentation()
+            s = p.slides.add_slide(p.slide_layouts[6])
+            items = []
+            for n,x in enumerate((0,shift)):
+                pic = s.shapes.add_picture(str(im),x,0,width,100)
+                items.append(dict(name=pic.name,slide=1,role='hero' if n==0 else 'support',source=im.name))
+            deck = root/'deck.pptx'
+            p.save(deck)
+            path = root/'frames.json'
+            path.write_text(json.dumps(items))
+            if wrong:
+                Image.new('RGB',(20,20),'white').save(im)
+            return tool.check(deck,path)[1]['issues']
+
+    def test_touching(self):
+        self.assertEqual(self.sample(),[])
+
+    def test_alpha(self):
+        self.assertIn('transparent_pixels',self.sample(alpha=150))
+
+    def test_wrong(self):
+        self.assertIn('different_source',self.sample(wrong=True))
+
+    def test_distortion(self):
+        self.assertIn('distorted_aspect',self.sample(width=85))
+
+    def test_overlap(self):
+        self.assertTrue(any(s.startswith('overlaps:') for s in self.sample(shift=99)))

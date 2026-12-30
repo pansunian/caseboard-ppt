@@ -1,4 +1,10 @@
-# Validation status — 0.6.1
+# Validation status — 0.17.1
+
+## 0.17.1 scope
+
+The design changes follow a two-project image-only trial of the 0.17.0 public package. Local comparisons revisited photo emphasis, paragraph placement and title styling on the same material. A separate text-only walkthrough compared two exhibition briefs. These are limited checks of design decisions. The images, third-party photographs and private libraries are excluded from distribution.
+
+All 66 local Python tests passed under Python 3.12 using synthetic fixtures and public package resources. They cover helper behavior and public packaging. No new cross-client end-to-end design or PowerPoint visual certification is claimed. Entries below apply to their respective releases.
 
 ## 0.6.1 checks — 2026-12-28
 

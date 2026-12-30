@@ -1,4 +1,4 @@
 interface:
   display_name: "Caseboard PPT"
   short_description: "设计奖项评选 Caseboard 案例板，也可制作可编辑的项目案例 PPT"
-  default_prompt: "使用 $caseboard-ppt，按提供的评选要求或项目展示需求，画布默认横版 16:9，未指定时先让我选择 16:9、16:10 或自定义比例；用 AI 图片能力将真实素材、主题、执行亮点与成果设计成完整 Caseboard 案例板，等我确认设计稿后再做成可编辑 PPT。"
+  default_prompt: "使用 $caseboard-ppt 设计一张营销案例板。按最终画幅选清楚且能说明做法的照片，保护动作与标识。先看画面哪里已经读得到项目名，比较不同读图顺序，避免题字重复抢眼或沿用惯性构图。独立看成稿，审美或表达不足就自主改稿，按约定交图或还原可编辑 PPT。"

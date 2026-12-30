@@ -9,3 +9,6 @@ local-references/
 .env
 .env.*
 !.env.example
+
+skills/caseboard-ppt/references/_legacy/
+skills/caseboard-ppt/assets/boards/

@@ -2,20 +2,17 @@
 
 **从真实项目素材到评奖案例板，再到可编辑的 PowerPoint。**
 
-用项目照片、品牌素材、主题文字和成果数据，设计一张能讲清创意、执行与效果的案例板。先用智能体的 AI 图片能力设计整页预览，等待用户回复确认该图片，再忠实重构成文字可修改、图片可替换的 PPT。
+用真实照片、品牌物料和可核实的数据，设计一张能讲清项目创意、实施方式与效果的案例板。可用于评奖、客户提案和项目复盘。默认画布为 1920 × 1080，有指定尺寸时按要求设计。
 
-- **奖项评选 Caseboard**：根据提供的奖项要求与项目素材，梳理项目背景、创意主张、执行亮点和成效证据，设计有清晰视觉重点的案例板。
-- **项目案例 PPT**：用于项目介绍、品牌提案、活动复盘和案例展示，支持把多页素材整合成单页案例；正文、数据、图注可编辑，照片与 Logo 可分别替换。
+只要设计图就交付图片。需要 PowerPoint 时，通常在确认图片后按原稿分层重构、回渲和验收。一个 Skill 包含全部四个阶段，无需额外的 PPT 技能或私人参考库。
 
-有指定的参赛尺寸、比例和内容要求时，以评选要求为准；常规画布默认横版 16:9，设计前可选择 16:10 或自定义比例。已有尺寸约定时直接沿用。
+## v0.17.1 设计更新
 
-## v0.6.1 更新
+- **文字跟着内容走。** 全案背景可以连读，具体动作可以就近说明。拆开会误解因果或范围时保留整段。见[中文排版与验收](skills/caseboard-ppt/references/03-typography-and-metrics.md)。
+- **照片让人看出差异。** 同机位拍不同作品值得保留。需要比较时可以等大，需要解释操作时可以让关键近景成为主图。见[组照与场景](skills/caseboard-ppt/references/02-composition-and-ref.md#4-组照与场景)。
+- **只有名称也能设计题字。** 在品牌允许时，从项目原件里找字形线索，拿真实名称和朴素排字对照。已有官方字稿优先还原，原景能读清就避免重复。见[题字设计](skills/caseboard-ppt/references/type-and-colour.md#没有官方主题字)。
 
-- **没有参考图也能开始。** [8 组文字风格描述](skills/caseboard-ppt/references/visual-language.md) 讲解如何根据现场光线、人物动作、标题字形与信息密度构图，附两种校园音乐场景的示例。
-- **跨平台沿用同一份设计稿。** [图片设计流程](skills/caseboard-ppt/references/image-design.md) 说明如何处理多图参考、单图参考、仅文生图及无生图能力四种情况。交接时保留原件和已确认版本。
-- **送审前检查文件。** 新增离线脚本 `check_preview.py`，可检查画布比例、指定像素尺寸和透明 PNG。设计仍需看图验收。
-
-这是独立的 Agent Skill，不依赖其他 Skill 或指定品牌的生图 API；文件读取、图片设计、代码执行和 PPT 渲染能力由宿主环境提供。当前版本 **0.6.1**，采用 MIT 开源许可。
+从 v0.6.1 更新时请备份已有目录，用完整新版替换，单独保留自己的参考库。仓库现在采用四阶段按需读取，清单见[更新记录](CHANGELOG.md)。
 
 **[下载安装包 caseboard-ppt.zip](https://github.com/pansunian/caseboard-ppt/releases/latest/download/caseboard-ppt.zip)** · [版本说明](https://github.com/pansunian/caseboard-ppt/releases) · [MIT License](LICENSE)
 
@@ -59,39 +56,20 @@ $caseboard-ppt
 
 若当前客户端尚未发现新技能，重新开启会话后再调用。需要的制作能力与验证范围见 [平台说明](skills/caseboard-ppt/references/platforms.md)和[验证记录](docs/VALIDATION.md)。
 
-## 设计思路
+## 从素材到成稿
 
-```text
-整理真实素材 → AI 图片能力设计整页预览 → 用户回复确认图片 → 忠实重构可编辑 PPT → 保存后对照验收
-```
-
-先从 Caseboard 的创意、执行与成果叙事出发，以平面设计的方式组织完整画面。不会直接将整页截图当作最终 PPT，也不会为了让代码容易实现而换成普通模板。
-
-- 正文、数据和图注使用 PPT 原生文本。
-- 每张照片、Logo、图标分别作为可替换对象。
-- 主题字优先沿用活动物料或主视觉的字型；常规文字以思源黑体为主。特殊主题字保留透明 PNG；适合矢量化时可用 SVG 路径。
-- PNG/SVG 不冒称可逐字编辑。导入 SVG 也不自动等于原生 PPT 路径。
-- 只允许生成设计字、装饰和背景；真实项目证据在图片确认前就要替回原始素材。
-- 指定局部修改时保留其余画面，按用户选定底稿修订。
-- 合入已有案例集时保留原页面和可编辑图层，检查分类、页序、母版继承与新增页的实际渲染。
+| 阶段 | 要解决的问题 |
+|---|---|
+| [核实与选图](skills/caseboard-ppt/references/01-facts-and-assets.md) | 确认项目身份、真实素材、时间地点和数字依据，区分官方题字与品牌标识。 |
+| [构图试排](skills/caseboard-ppt/references/02-composition-and-ref.md) | 新稿用同批原件试不同读法，比较主视觉、文字、组照如何互相解释。 |
+| [看图验收](skills/caseboard-ppt/references/03-typography-and-metrics.md) | 缩小看辨识度，展示尺寸看项目能否讲清，放大核对字形和真实细节。多个项目可做[跨案对照](skills/caseboard-ppt/references/multi-case-validation.md)。 |
+| [可编辑 PPT](skills/caseboard-ppt/references/04-ppt-build-and-qa.md) | 按确认稿还原原生文字、数字和可替换图片。轮廓字与透明字稿单独保留，明确逐字编辑的限制。 |
 
 ## 没有参考图也能工作吗？
 
-可以。缺少视觉参考时，技能会先看项目素材，再用 [八组文字描述和校园音乐示例](skills/caseboard-ppt/references/visual-language.md) 指导首稿。比如同样是校园音乐活动，有舞台全景时可以把主题字放在灯束间的暗场，只有几张竖照时则从一次真实的参与动作展开，串起报名、到场和反馈。文字描述传达用光、字形、层次与证据安排，不能保证复现某张参考图。
+可以。根据本案原件确定最值得看的动作、物件或作品关系。按需查[照片选择](skills/caseboard-ppt/references/story-and-photos.md)、[视觉关系](skills/caseboard-ppt/references/visual-relations.md)或[数据表达](skills/caseboard-ppt/references/number-design.md)。包内示意用于诊断构图问题，不规定首稿的张数、位置和字号。
 
-包内还包含独立的构图决策规则和原创结构示意，支持摄影、主题字、装置动作、编辑式证据、路径、中心概念等机制。它们指导主次与阅读关系，不规定每页套同一坐标模板。
-
-![构图机制节选；非真实案例与固定模板](skills/caseboard-ppt/assets/mechanism-library/selected-preview.svg)
-
-内置两层参考：[14 类主体卡](skills/caseboard-ppt/references/layout-library.md)识别人物、产品、载具、舞台、人群、路线等素材；[32 种构图机制](skills/caseboard-ppt/references/mechanism-library.md)比较摄影、字图、物件、动作、空间、编辑、数据与概念的画面关系。每张独立卡片均为 16:9，附适用条件、主题行为、证据组织与失败边界。14 类不是全部版式，32 种机制也不等于 32 个固定模板。
-
-这些卡片不进入默认首稿流程；用户要求参考或初稿出现具体问题时，才按需查看。使用时检查真实素材条件，以及主视觉重心、标题行为、证据组织、数据位置和留白是否合适。不会随机轮换卡片，也不会把 14×32 宣称为 448 种成品版式。占位图的统一配色用于阅读结构，不是成稿必须使用的风格。
-
-素材同时按“画面主体＋叙事作用＋可信范围”分类，而非看到明星就套人物模板。[证据规范](skills/caseboard-ppt/references/evidence-design.md)要求每个核心数据有来源和范围，并区分数值凭据、执行佐证与氛围图片。例如人群照片展示规模感，不能自动证明精确到场人数。
-
-用户提供参考图时会优先结合具体素材借鉴，并记录借鉴机制。没有历史商业参考图也不阻断流程；但这些方法不能保证自动复刻某个未提供的审美标准。想贴近某种风格时，提供 1–3 张有针对性的参考会更准确。
-
-字体默认优先思源黑体；客户要求宋体风格时优先思源宋体，客户品牌规范优先。主题艺术字保留独立设计空间，安装与渲染时需核实实际可用字体。详见 [字体选择](skills/caseboard-ppt/references/art-direction.md#字体选择)。
+![构图机制示意](skills/caseboard-ppt/assets/mechanism-library/selected-preview.svg)
 
 ## 怎样使用自己的案例参考库
 
@@ -160,7 +138,7 @@ caseboard-ppt.zip
 
 ## 在不同平台复用设计
 
-执行 [图片设计与验收](skills/caseboard-ppt/references/image-design.md) 时，使用当前账户能调用的工具。可带参考图就逐张标注用途。仅能文生图时，用不含敏感信息的简报研究构图，再本地合入原始照片、Logo 和准确文字。缺少生图工具时，先明确替代方式。交接已确认稿时一并提供原件、图层与确认记录，避免重新生成导致构图漂移。
+按[平台能力](skills/caseboard-ppt/references/platforms.md)选用工具。可直接用原件分层合成，也可以在授权范围内探索构图和装饰。不得重绘现场、品牌标识或数据。交接确认稿时附上用到的原件、图层和确认记录。
 
 跨平台首次试用可以给三个智能体同一份授权素材和下面的要求，分别检查实际结果。
 
@@ -188,23 +166,16 @@ caseboard-ppt.zip
 - `compare_renders.py`：生成并排、叠图与差异图，辅助人工验收，不计算美观分数。
 - 复杂 SVG、图表、特殊效果可由宿主或适合的公开引擎实现。不要为了迁就基础脚本改变批准版式。
 
-依赖和具体命令见 [平台能力说明](skills/caseboard-ppt/references/platforms.md)，图层结构见 [图层规范](skills/caseboard-ppt/references/layering.md)。不提供自动下载模型、上传客户素材或要求填写密钥的安装脚本。
+依赖和具体命令见 [平台能力说明](skills/caseboard-ppt/references/platforms.md)，图层结构见 [图层规范](skills/caseboard-ppt/references/04-ppt-build-and-qa.md)。不提供自动下载模型、上传客户素材或要求填写密钥的安装脚本。
 
 ## 稳定性边界
 
-0.3.3 增加完整原图保护及保存后的文字框、图片遮罩检查，关闭文字自动缩放。用户否决构图会记录在项目或私有偏好中；审美审核与技术审核分开，不以脚本通过代替图片稿确认。
-
-
-默认不读取构图库、不选机制编号、不比较备选模板。构图库仅在用户要求或图片初稿出现具体问题时按需参考；确认后冻结坐标、裁切、换行、字体与资产。参见 [稳定制作与复现](skills/caseboard-ppt/references/reproducible-workflow.md)。这能约束重构，不意味着不同模型一定做出相同创意。
-
-0.3.0 已用一份真实的两页案例资料测试单页重构：14 张照片全部保留，38 个独立对象，两次构建的对象/媒体一致，同一环境下两次渲染像素一致。测试发现并修复了东亚字体声明、渲染环境中文字体发现及大数字中西文间距问题。图片稿与 PPT 仍存在渲染抗锯齿等差异；未宣称跨模型审美稳定或跨客户端验证通过。真实客户素材和测试输出不进入公开包。
+锁定的蓝本约束重构。各平台实际工具、字体和模型能力可能不同。脚本可以核对尺寸、编辑范围或图层，审美和信息表达需查看成稿。见[行为测试场景](docs/TEST_CASES.md)。
 
 ## 开发、打包与验证
 
 ```sh
 python -m pip install -r requirements-dev.txt
-python tools/generate_layout_library.py
-python tools/generate_mechanism_library.py
 python tools/validate_package.py
 python -m unittest discover -s tests -v
 python tools/build_release.py

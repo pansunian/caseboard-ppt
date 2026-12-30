@@ -24,6 +24,67 @@ def hexcolor(value):
     return value.upper()
 
 
+def text_parts(layer, line):
+    if 'runs' not in layer:
+        return [dict(layer, text=line)]
+    runs = layer['runs']
+    if not isinstance(runs, list) or not runs or any(c in layer['text'] for c in '\r\n\v'):
+        raise ValueError('runs require a single line and at least one part')
+    parts = []
+    for run in runs:
+        if (not isinstance(run, dict) or set(run)-{'text','font','font_px','bold','color'}
+                or not isinstance(run.get('text'), str) or not run['text']):
+            raise ValueError('Invalid text run')
+        part = {**layer, **run}
+        if not isinstance(part['font'], str) or not part['font'].strip() or type(part.get('bold', False)) is not bool:
+            raise ValueError('Invalid run typeface or weight')
+        number(part['font_px'], 'run font size', True)
+        parts.append(part)
+    if ''.join(p['text'] for p in parts) != layer['text']:
+        raise ValueError('Run text differs from locked text')
+    return parts
+
+
+def rect_alpha(layer):
+    """OOXML fill opacity only. Do not affect outlines, images or other layers."""
+    opacity = number(layer.get('opacity', 1), layer['id']+'.opacity')
+    if not 0 <= opacity <= 1:
+        raise ValueError(layer['id']+'.opacity must be between 0 and 1')
+    return round(opacity * 100000)
+
+
+def gradient_xml(layer):
+    from pptx.oxml.xmlchemy import OxmlElement
+    def element(parent, tag, **attrs):
+        node = OxmlElement('a:'+tag)
+        for k, v in attrs.items():
+            node.set(k, str(v))
+        parent.append(node)
+        return node
+    grad = OxmlElement('a:gradFill')
+    grad.set('rotWithShape', '1')
+    stops = layer['stops']
+    if not isinstance(stops, list) or len(stops)<2:
+        raise ValueError('Expected at least two gradient stops')
+    gs = element(grad, 'gsLst')
+    last, alpha = -1, 1
+    for i, stop in enumerate(stops):
+        if not isinstance(stop, list) or len(stop)!=3:
+            raise ValueError('Expected [percent, RGB, opacity]')
+        pos, rgb, opacity = stop
+        number(pos,'stop position')
+        number(opacity,'opacity')
+        if (not 0<=pos<=100 or round(pos*1000)<=last or not 0<=opacity<=alpha
+                or (i==0 and opacity!=1) or (i==len(stops)-1 and opacity!=0)):
+            raise ValueError('Use increasing positions and non-increasing opacity from 1 to 0')
+        last, alpha = round(pos*1000), opacity
+        color = element(element(gs, 'gs', pos=last), 'srgbClr', val=hexcolor(rgb))
+        element(color, 'alpha', val=round(opacity*100000))
+    angle = round((number(layer['angle'],'angle')-90)%360*60000) % 21600000
+    element(grad, 'lin', ang=angle, scaled=0)
+    return grad
+
+
 def asset(root, relative):
     if not isinstance(relative, str) or Path(relative).is_absolute() or '\\' in relative or ':' in relative:
         raise ValueError('Use project-relative asset paths without URI or drive prefixes')
@@ -62,14 +123,16 @@ def build(plan_path, output, force=False):
         raise ValueError('Canvas and slide aspect ratios differ')
     if not isinstance(plan.get('layers'), list) or not plan['layers']:
         raise ValueError('layers must be a nonempty ordered array')
+    if sum(layer['type']=='gradient' for layer in plan['layers'])>1:
+        raise ValueError('Use a single hero edge gradient')
     prs = Presentation()
     prs.slide_width, prs.slide_height = Inches(sw), Inches(sh)
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     ids = set()
     common = {'id','type','x','y','w','h','rotation'}
-    fields = {'text': {'text','font','font_px','color','bold','align','line_spacing_px'},
+    fields = {'text': {'text','font','font_px','color','bold','align','line_spacing_px','runs'},
               'image': {'source','fit','focus_x','focus_y','text','crop'},
-              'rect': {'fill','line','line_pt'}, 'line': {'color','line_pt'}}
+              'gradient': {'angle', 'stops'}, 'rect': {'fill','opacity','line','line_pt'}, 'line': {'color','line_pt'}}
     for layer in plan['layers']:
         typ, ident = layer['type'], layer['id']
         if typ not in fields:
@@ -93,7 +156,7 @@ def build(plan_path, output, force=False):
             tf.vertical_anchor = MSO_ANCHOR.TOP
             if not isinstance(layer['text'], str) or not isinstance(layer['font'], str) or not layer['font']:
                 raise ValueError('Text content and an installed font name are required')
-            size = number(layer['font_px'], ident+'.font_px', True)/cw*sw*72
+            number(layer['font_px'], ident+'.font_px', True)
             align = {'left':PP_ALIGN.LEFT,'center':PP_ALIGN.CENTER,'right':PP_ALIGN.RIGHT}
             if layer.get('align','left') not in align:
                 raise ValueError('Unsupported text alignment')
@@ -103,17 +166,18 @@ def build(plan_path, output, force=False):
                 para.space_before = para.space_after = Pt(0)
                 if 'line_spacing_px' in layer:
                     para.line_spacing = Pt(number(layer['line_spacing_px'],ident+'.line_spacing_px',True)/cw*sw*72)
-                run = para.add_run()
-                run.text = line
-                run.font.name, run.font.size = layer['font'], Pt(size)
-                # font.name only writes a:latin; explicitly bind CJK/complex scripts too.
-                rpr=run._r.get_or_add_rPr()
-                for tag in ('a:ea','a:cs'):
-                    node=OxmlElement(tag)
-                    node.set('typeface',layer['font'])
-                    rpr.append(node)
-                run.font.bold = bool(layer.get('bold',False))
-                run.font.color.rgb = RGBColor.from_string(hexcolor(layer.get('color','000000')))
+                for part in text_parts(layer, line):
+                    run = para.add_run()
+                    run.text = part['text']
+                    run.font.name, run.font.size = part['font'], Pt(part['font_px']/cw*sw*72)
+                    # font.name only writes a:latin; explicitly bind CJK/complex scripts too.
+                    rpr=run._r.get_or_add_rPr()
+                    for tag in ('a:ea','a:cs'):
+                        node=OxmlElement(tag)
+                        node.set('typeface',part['font'])
+                        rpr.append(node)
+                    run.font.bold = bool(part.get('bold',False))
+                    run.font.color.rgb = RGBColor.from_string(hexcolor(part.get('color','000000')))
         elif typ == 'image':
             source = asset(plan_path.parent, layer['source'])
             if source.suffix.lower() not in {'.png','.jpg','.jpeg'}:
@@ -148,10 +212,22 @@ def build(plan_path, output, force=False):
                 else:
                     cut=1-ar/box_ar
                     shape.crop_top,shape.crop_bottom=cut*fy,cut*(1-fy)
+        elif typ == 'gradient':
+            shape = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE,X,Y,W,H)
+            shape.fill.background()
+            prop = shape._element.spPr
+            prop.replace(prop.find(qn('a:noFill')), gradient_xml(layer))
+            shape.line.fill.background()
         elif typ == 'rect':
             shape = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE,X,Y,W,H)
             shape.fill.solid()
             shape.fill.fore_color.rgb = RGBColor.from_string(hexcolor(layer['fill']))
+            alpha = rect_alpha(layer)
+            if alpha != 100000:
+                color = shape._element.spPr.find(qn('a:solidFill')+'/'+qn('a:srgbClr'))
+                node = OxmlElement('a:alpha')
+                node.set('val',str(alpha))
+                color.append(node)
             if 'line' in layer:
                 shape.line.color.rgb=RGBColor.from_string(hexcolor(layer['line']))
                 shape.line.width=Pt(number(layer.get('line_pt',1),'line_pt',True))

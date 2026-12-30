@@ -19,6 +19,13 @@ Run these in each target client using original or licensed fixtures. These are a
 
 For a full end-to-end scenario, view the complete poster, approve a specific file, reconstruct the PPT, render the saved file, compare the two and edit a text/image layer in the target application. Record a failure even if ZIP import or file export succeeded.
 
+## Design decisions in 0.17.1
+
+- Four similarly framed prints are the subject of a comparison. Then change the brief to explaining the printing process. In the first brief, can a reader compare the intended marks? In the second, avoid treating different completed prints as sequential evidence. Explain missing operations only with verified facts.
+- Move a campaign-wide instruction next to a photo of one city. Ask which locations it applies to. Rejoin or qualify the copy if the scope changes.
+- Compare a name-only brief, a blurry official title and an original sign that already reads clearly. Check legibility, source disclosure and whether the action remains visible. Verify that a restrained typographic treatment can win and that an unreadable mark is never invented.
+- For a series with an approved shared identity, keep what aids recognition. Inspect differences in meaning before changing layout. A different color or a different number of images alone proves little.
+
 ## Locked reconstruction and real-case regression (0.3.0)
 
 - Change a required number or omit a required photo before sealing: the content contract must reject it.

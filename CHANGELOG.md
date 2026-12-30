@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.17.1
+
+- Organize copy by what each statement explains. Check scope when moving text near a detail or a single event.
+- Compare supporting images by their contribution. Keep comparable viewpoints when they reveal different works or stages.
+- Design a title from the actual name and project cues when official lettering is absent. Distinguish original lettering, faithful reproduction and provisional text.
+- Bring the four-stage workflow, on-demand design guides, editable reconstruction helpers and synthetic regression tests into the public repository following 0.6.1. Replace the older reference set when upgrading. Keep private libraries separate.
+
 ## 0.6.1
 
 - Provide eight text-only art direction examples and two treatments of the same brief for first drafts without reference images.
