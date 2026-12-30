@@ -1,4 +1,8 @@
-# Validation status — 0.17.1
+# Validation status — 0.17.2
+
+## 0.17.2 scope
+
+This documentation and discovery update changes the entry description, the Codex interface text and user guides. The four stage guides and production scripts are unchanged. Package checks cover file contents and metadata. They do not establish model routing accuracy or new platform compatibility.
 
 ## 0.17.1 scope
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.17.2
+
+- 重写项目首页和智能体内的技能简介，说明可以提交哪些资料、何时交付设计图，以及 PPT 中各类元素的可编辑范围。
+- 增加[安装与使用指南](docs/INSTALL.md)，集中说明各平台安装、更新和自有参考库的使用方法。
+- 本次调整介绍和调用提示，沿用 0.17.1 的四阶段设计规范与制作脚本。
+
 ## 0.17.1
 
 - Organize copy by what each statement explains. Check scope when moving text near a detail or a single event.

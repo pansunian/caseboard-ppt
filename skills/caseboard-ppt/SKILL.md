@@ -1,14 +1,14 @@
 ---
 name: caseboard-ppt
-description: "Design a complete award-entry Caseboard image from authentic project assets, public case research, brand direction and verified results. Supports image-only proposals, revisions, and editable PowerPoint reconstruction after picture approval. Use for 活动案例板、评奖案例、案例海报、项目案例整合、可编辑案例 PPT. Not for generic decks or extracting text."
+description: "把结案 PPT、项目照片或公开案例文章整理成一页营销案例板（Caseboard），用于广告评奖、活动复盘、客户提案和公司案例库。适用于案例选图与文案提炼、主题字与版式设计、整页图片稿、评图改稿，以及按确认稿制作文字可修改、照片可替换的 PowerPoint。Use for campaign case boards, award entries and editable one-page case studies. Excludes general slide decks and text extraction."
 license: MIT
 metadata:
-  version: "0.17.1"
+  version: "0.17.2"
 ---
 
 # Caseboard PPT
 
-一张好的 Caseboard 应当值得停下来看，看完又能把项目的独到之处讲给别人听。**画面本身有吸引力、关键信息准确传达，两者缺一不可。** 排得整齐、执行完整、脚本零报错都不能推导出设计好。
+把真实项目讲成一张让人愿意停下来看、看完能转述的案例板。让读者看清创意独特在哪里、团队具体做了什么、哪些成果有依据。先看完整设计图，按需再做可编辑 PPT。**视觉吸引力与信息表达都要独立判断。** 文件检查通过不能替代看图。
 
 ## 任务边界
 
